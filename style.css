@@ -1,0 +1,598 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+    background: #eeeeee;
+    color: #222;
+}
+
+/* 기본 헤더 */
+header {
+    width: 100%;
+    min-height: 75px;
+    padding: 16px;
+    background: #252525;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* 하위 페이지 헤더 */
+.sub-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background-color: #222;
+    color: white;
+}
+
+.sub-header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.sub-header button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #444;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.sub-header button:hover {
+    background-color: #666;
+}
+
+/* 기본 컨테이너 */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 40px 60px;
+    justify-content: flex-start;
+}
+
+/* 메인 카드 */
+.card {
+    width: 220px;
+    min-height: 200px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,.15);
+    text-align: center;
+    text-decoration: none;
+    color: #222;
+    overflow: hidden;
+    transition: transform .2s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 80%;
+    object-fit: cover;
+    background: #ddd;
+    align-items: center;
+}
+
+.card h3 {
+    margin: 15px 5px;
+    font-size: 18px;
+}
+
+/* 본문 */
+.content {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+.content h2 {
+    margin-top: 28px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 8px;
+}
+
+.content a {
+    color: #1769aa;
+    font-size: 20px;
+}
+
+.content pre {
+    padding: 12px;
+    border-radius: 6px;
+    background: #f1f1f1;
+    overflow-x: auto;
+}
+
+/* 몹 / 광물 도감 */
+.guide-list-animal {
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #a7ffae;
+}
+.guide-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 20px;
+}
+.animals {
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #a7ffae;
+}
+.human {
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #ffd9bc;
+}
+.zombie{
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #bbfad0;
+}
+.skeleton{
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #a5a5a5;
+}
+.other{
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #ffa3e8;
+}
+.pillager{
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #e29f60;
+}
+.sea_mamal{
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #84ceff;
+}
+.nether{
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #ff8393;
+}
+.end{
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #ffa3e8;
+}
+.boss{
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #ffee00;
+}
+.animals h2 {
+    margin: 0 0 12px;
+    border: 0;
+    padding: 0;
+}
+.human h2 {
+    margin: 0 0 12px;
+    border: 0;
+    padding: 0;
+}
+.zombie h2 {
+    margin: 0 0 12px;
+    border: 0;
+    padding: 0;
+}
+.skeleton h2 {
+    margin: 0 0 12px;
+    border: 0;
+    padding: 0;
+}
+.other h2 {
+    margin: 0 0 12px;
+    border: 0;
+    padding: 0;
+}
+.pillager h2 {
+    margin: 0 0 12px;
+    border: 0;
+    padding: 0;
+}
+.sea_mamal h2 {
+    margin: 0 0 12px;
+    border: 0;
+    padding: 0;
+}
+.nether h2 {
+    margin: 0 0 12px;
+    border: 0;
+    padding: 0;
+}
+.end h2 {
+    margin: 0 0 12px;
+    border: 0;
+    padding: 0;
+}
+.boss h2 {
+    margin: 0 0 12px;
+    border: 0;
+    padding: 0;
+}
+
+.guide-item {
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #c2c2c2;
+}
+.guide-item_nether {
+    padding: 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    background: #642727;
+}
+
+.guide-item h2 {
+    margin: 0 0 12px;
+    border: 0;
+    padding: 0;
+}
+.guide-item_nether h2 {
+    margin: 0 0 12px;
+    border: 0;
+    padding: 0;
+    color: white;
+}
+.guide-photo {
+    width: 100%;
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border: 2px #8f8f8f;
+    border-radius: 8px;
+    background: #f3f3f3;
+    color: #666;
+    text-align: center;
+    overflow: hidden;
+}
+
+.guide-photo img {
+    width: 50%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.guide-item p {
+    margin: 6px 0;
+}
+.guide-item_nether p {
+    margin: 6px 0;
+    color: white;
+}
+/* 인챈트 바로가기 버튼 */
+.enchant-link-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #dbdbdb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.enchant-link-button:hover {
+    background: #bdbcbc;
+    transform: translateY(-2px);
+}
+
+
+/* 인챈트 전체 4열 배치 */
+main.enchant-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+    margin-top: 0;
+    padding: 10px 30px 30px;
+}
+
+/* 인챈트 분류 */
+.enchant-container .enchant-section {
+    min-width: 0;
+    margin: 0;
+}
+
+.enchant-section h2 {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+/* 인챈트 카드 세로 배치 */
+.enchant-container .guide-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 0;
+}
+
+/* 인챈트 카드 기본 디자인 */
+.enchant-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 16px;
+}
+/* 방어구 인챈트 - 하늘색 */
+.enchant-section:nth-child(1) .enchant-card:nth-child(1) {
+    background: #f5d6d6;
+     border: 4px solid green;
+
+}
+.enchant-section:nth-child(1) .enchant-card:nth-child(-n+12) {
+    background: #f5d6d6;
+}
+/*날카*/
+.enchant-section:nth-child(2) .enchant-card:nth-child(1) {
+    background-color: #eaf7e8;
+     border: 4px solid green;
+}
+/* 칼 */
+.enchant-section:nth-child(2) .enchant-card:nth-child(-n+6) {
+    background-color: #ddfdd8;
+}
+/*힘*/
+.enchant-section:nth-child(2) .enchant-card:nth-child(7) {
+    background-color: #ddfdd8;
+     border: 4px solid green;
+}
+
+/* 활과 쇠뇌 */
+.enchant-section:nth-child(2) .enchant-card:nth-child(n+7):nth-child(-n+9) {
+    background-color: #d6ecfc;
+}
+/*관통*/
+.enchant-section:nth-child(2) .enchant-card:nth-child(10) {
+    background-color: #fdf9c4;
+     border: 4px solid green;
+}
+/* 석궁 */
+.enchant-section:nth-child(2) .enchant-card:nth-child(n+10):nth-child(-n+12) {
+    background-color: #fdf9c4;
+}
+/*찌르기*/
+.enchant-section:nth-child(2) .enchant-card:nth-child(13) {
+    background-color: #fcdbee;
+     border: 4px solid green;
+}
+.enchant-section:nth-child(2) .enchant-card:nth-child(n+13):nth-child(-n+15) {
+    background-color: #fcdbee;
+}
+
+/*육중*/
+.enchant-section:nth-child(2) .enchant-card:nth-child(16) {
+    background-color: #e2d0ff;
+     border: 4px solid green;
+}
+/* 철퇴 */
+.enchant-section:nth-child(2) .enchant-card:nth-child(n+16) {
+    background-color: #e2d0ff;
+}
+
+
+
+
+
+
+
+/* 도구 인챈트 - 연보라색 */
+.enchant-section:nth-child(3) .enchant-card:nth-child(1) {
+    background: #f2eaff;
+     border: 4px solid green;
+}
+.enchant-section:nth-child(3) .enchant-card:nth-child(-n+3) {
+    background: #f2eaff;
+}
+.enchant-section:nth-child(3) .enchant-card:nth-child(n+4) {
+    background: #d8fcfc;
+}
+/* 공통 인챈트 - 연노란색 */
+.enchant-section:nth-child(4) .enchant-card {
+    background: #fff5dc;
+}
+.enchant-section:nth-child(4) .enchant-card:nth-child(n+3) {
+    background: #fff5dc;
+     border: 4px solid rgb(255, 0, 0);
+
+}
+
+/* 인챈트 제목과 아이템 이미지 */
+.enchant-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.enchant-title h3 {
+    margin: 0;
+}
+
+/* 아이템 이미지 */
+.item-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.item-icons img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* 최대 레벨 표시 */
+.enchant-level {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #e8e8e8;
+    font-weight: bold;
+}
+
+/* 좋은 인챈트 제목 */
+.enchant-card-good-weapon .enchant-title {
+    border: 2px solid green;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+/* 좋지 않은 인챈트 제목 */
+.enchant-card-bad-weapon .enchant-title {
+    border: 2px solid red;
+    border-radius: 8px;
+    padding: 8px;
+}
+/*-------------------------------------------------------------------------------------------------*/
+.download-section {
+    position: relative;
+    padding: 0;
+    margin: 0;
+}
+
+.download-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.download-text {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+}
+
+.download-text p:first-child {
+    margin-top: 0;
+}
+
+.side-image {
+    flex-shrink: 0;
+    display: block;
+    margin: 0;
+}
+
+.side-image img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    cursor: pointer;
+
+    border: 2px solid black;
+    border-radius: 8px;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+.side-image:hover img {
+    transform: scale(1.05);
+}
+
+/*-------------------------------------------------------------------------------------------------*/
+
+.extra{
+    font-size: 17px;
+    font-weight: bold;
+}
+/* 태블릿 */
+@media (max-width: 1000px) {
+    main.enchant-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 휴대폰 */
+@media (max-width: 600px) {
+    .container {
+        padding: 24px 16px;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .content {
+        margin: 16px;
+        padding: 18px;
+    }
+
+    main.enchant-container {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .enchant-intro {
+        font-size: 19px;
+    }
+
+    .sub-header h1 {
+        font-size: 20px;
+    }
+}
+h1.enchant-intro {
+    font-weight: bold;
+    text-align: center;
+    font-size: 32px;
+    margin-top: 25px;
+    margin-bottom: 35px;
+    padding: 0 15px;
+    line-height: 1.6;
+}
+p.enchant-intro {
+    font-weight: bold;
+    text-align: center;
+    font-size: 21px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+/* 인챈트 내용 */
+main.enchant-container {
+    padding-top: 15px;
+}
