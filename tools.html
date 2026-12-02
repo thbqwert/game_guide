@@ -1,25 +1,297 @@
+
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>무기와 도구 도감</title><link rel="stylesheet" href="style.css"></head>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>무기와 도구 도감</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
+
 <header class="sub-header">
     <button class="back-button" onclick="location.href='minecraft.html'">
         전페이지로
     </button>
-
-    <h1>초보자 튜토리얼</h1>
-
+    <h1>무기와 도구 도감</h1>
     <button class="home-button" onclick="location.href='index.html'">
         홈으로
     </button>
 </header>
-<main class="content"><h1>무기 / 도구 도감</h1>
-<h2>무기</h2><ul><li>검: 기본적인 근접 공격 무기</li><li>도끼: 나무를 빠르게 캐며 근접 공격에도 사용</li><li>활: 화살을 발사하는 원거리 무기</li><li>쇠뇌: 장전한 화살이나 폭죽을 발사</li><li>삼지창: 근접 공격과 투척이 가능한 무기</li><li>철퇴: 낙하 공격과 연계하면 강력한 피해를 줄 수 있는 무기</li></ul>
-<h2>도구</h2><ul><li>곡괭이: 돌과 광물 채굴</li><li>삽: 흙, 모래, 자갈 등 채굴</li><li>괭이: 경작지 만들기</li><li>가위: 양털과 나뭇잎 수집</li><li>낚싯대: 물고기 및 아이템 낚시</li></ul>
 
-<div class="content">
-    <a href="enchantment.html" class="enchant-link-button">
-        인챈트 도감 바로가기 →
-    </a>
-</div>
+<main class="content">
 
-</main></body></html>
+    <section class="overview-intro">
+        <h2>마인크래프트 무기와 도구 도감</h2>
+        <p>
+            마인크래프트에서 사용하는 다양한 무기와 도구를 알아보세요.
+            재료를 선택하면 해당 재료로 만든 아이템의 모습이 표시됩니다.
+        </p>
+    </section>
+
+    <!-- 무기 -->
+    <section class="overview-section">
+        <h2>1. 무기</h2>
+
+        <div class="overview-grid">
+
+            <div class="overview-card item-card" data-item="sword">
+                <div class="item-image-area">
+                    <img class="item-image" src="images/tool_weapon/wood/woodsword.png" alt="검">
+                </div>
+                <h3>검 (Sword)</h3>
+                <p>기본적인 근접 공격 무기입니다.</p>
+                <div class="material-options"></div>
+                <p class="selected-material">나무 검</p>
+            </div>
+
+            <div class="overview-card item-card" data-item="axe">
+                <div class="item-image-area">
+                    <img class="item-image" src="images/tool_weapon/wood/waxe.png" alt="도끼">
+                </div>
+                <h3>도끼 (Axe)</h3>
+                <p>나무를 빠르게 캐며 근접 공격에도 사용할 수 있습니다.</p>
+                <div class="material-options"></div>
+                <p class="selected-material">나무 도끼</p>
+            </div>
+
+            <div class="overview-card item-card" data-item="bow">
+                <div class="item-image-area">
+                    <img class="item-image" src="images/tool_weapon/others/bow.png" alt="활">
+                </div>
+                <h3>활 (Bow)</h3>
+                <p>화살을 발사하는 원거리 무기입니다.</p>
+            </div>
+
+            <div class="overview-card item-card" data-item="crossbow">
+                <div class="item-image-area">
+                    <img class="item-image" src="images/tool_weapon/others/crossbow.webp" alt="쇠뇌">
+                </div>
+                <h3>쇠뇌 (Crossbow)</h3>
+                <p>장전한 화살이나 폭죽을 발사할 수 있습니다.</p>
+            </div>
+
+            <div class="overview-card item-card" data-item="trident">
+                <div class="item-image-area">
+                    <img class="item-image" src="images/tool_weapon/others/trident.png" alt="삼지창">
+                </div>
+                <h3>삼지창 (Trident)</h3>
+                <p>근접 공격과 투척이 가능한 특별한 무기입니다.</p>
+            </div>
+
+            <div class="overview-card item-card" data-item="mace">
+                <div class="item-image-area">
+                    <img class="item-image" src="images/tool_weapon/others/mace.png" alt="철퇴">
+                </div>
+                <h3>철퇴 (Mace)</h3>
+                <p>낙하 공격과 연계하면 강력한 피해를 줄 수 있습니다.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 도구 -->
+    <section class="overview-section">
+        <h2>2. 도구</h2>
+
+        <div class="overview-grid">
+
+            <div class="overview-card item-card" data-item="pickaxe">
+                <div class="item-image-area">
+                    <img class="item-image" src="images/tool_weapon/wood/Wpickaxe.png" alt="곡괭이">
+                </div>
+                <h3>곡괭이 (Pickaxe)</h3>
+                <p>돌과 광물을 채굴할 때 사용하는 도구입니다.</p>
+                <div class="material-options"></div>
+                <p class="selected-material">나무 곡괭이</p>
+            </div>
+
+            <div class="overview-card item-card" data-item="shovel">
+                <div class="item-image-area">
+                    <img class="item-image" src="images/tool_weapon/wood/Wshovel.png" alt="삽">
+                </div>
+                <h3>삽 (Shovel)</h3>
+                <p>흙, 모래, 자갈 등 부드러운 블록을 빠르게 채굴합니다.</p>
+                <div class="material-options"></div>
+                <p class="selected-material">나무 삽</p>
+            </div>
+
+            <div class="overview-card item-card" data-item="hoe">
+                <div class="item-image-area">
+                    <img class="item-image" src="images/tool_weapon/wood/whoe.png" alt="괭이">
+                </div>
+                <h3>괭이 (Hoe)</h3>
+                <p>흙을 경작지로 만들어 작물을 재배할 수 있게 합니다.</p>
+                <div class="material-options"></div>
+                <p class="selected-material">나무 괭이</p>
+            </div>
+
+            <div class="overview-card item-card" data-item="shears">
+                <div class="item-image-area">
+                    <img class="item-image" src="images/tool_weapon/others/shears.png" alt="가위">
+                </div>
+                <h3>가위 (Shears)</h3>
+                <p>양털과 나뭇잎 등을 효율적으로 수집할 수 있습니다.</p>
+            </div>
+
+            <div class="overview-card item-card" data-item="fishing_rod">
+                <div class="item-image-area">
+                    <img class="item-image" src="images/tool_weapon/others/fishingrod.png" alt="낚싯대">
+                </div>
+                <h3>낚싯대 (Fishing Rod)</h3>
+                <p>물고기와 여러 아이템을 낚을 때 사용하는 도구입니다.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 인챈트 도감 -->
+    <section class="overview-section">
+        <h2>3. 인챈트 도감</h2>
+
+        <div class="overview-card">
+            <h3>무기와 도구 강화하기</h3>
+            <p>
+                인챈트를 사용하면 무기와 도구에 특별한 능력을 부여할 수 있습니다.
+                공격력을 높이거나 채굴 속도를 빠르게 하는 등
+                다양한 효과를 얻을 수 있습니다.
+            </p>
+
+            <a href="enchantment.html" class="enchant-link-button">
+                인챈트 도감 바로가기 →
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const imageFiles = {
+        sword: {
+           wooden: "wood/woodsword.png",
+            stone: "stone/stonesword.png",
+            copper:"copper/coppersword.png",
+            iron: "iron/ironsword.png",
+            gold: "gold/goldsword.png",
+            diamond:"diamond/diasword.png",
+            netherite: "netherite/netheritesword.webp"
+        },
+
+        axe: {
+           wooden: "wood/waxe.png",
+            stone: "stone/saxe.png",
+            copper:"copper/caxe.png",
+            iron: "iron/iaxe.png",
+            gold: "gold/gaxe.png",
+            diamond:"diamond/diaxe.png",
+            netherite: "netherite/neaxe.png"
+        },
+
+        pickaxe: {
+            wooden: "wood/Wpickaxe.png",
+            stone: "stone/spickaxe.png",
+            copper:"copper/cpickaxe.png",
+            iron: "iron/ipickaxe.png",
+            gold: "gold/gpickaxe.png",
+            diamond:"diamond/dipickaxe.png",
+            netherite: "netherite/nepickaxe.webp"
+        },
+
+        shovel: {
+            wooden: "wood/Wshovel.png",
+            stone: "stone/Sshovel.png",
+            copper:"copper/Cshovel.png",
+            iron: "iron/Ishovelk.png",
+            gold: "gold/gshovel.png",
+            diamond:"diamond/dishovel.png",
+            netherite: "netherite/neshovel.png"
+        },
+
+        hoe: {
+            wooden: "wood/whoe.png",
+            stone: "stone/sthoe.png",
+            copper:"copper/choe.png",
+            iron: "iron/ihoe.png",
+            gold: "gold/ghoe.png",
+            diamond:"diamond/dihoe.png",
+            netherite: "netherite/nehoe.png"
+        }
+    };
+
+    const materialNames = {
+        wooden: "나무",
+        stone: "돌",
+        copper:"구리",
+        iron: "철",
+        gold: "금",
+        diamond: "다이아몬드",
+        netherite: "네더라이트"
+    };
+
+    const itemNames = {
+        sword: "검",
+        axe: "도끼",
+        pickaxe: "곡괭이",
+        shovel: "삽",
+        hoe: "괭이"
+    };
+
+    document.querySelectorAll(".item-card").forEach(function (card) {
+
+        const itemName = card.dataset.item;
+        const image = card.querySelector(".item-image");
+        const optionsArea = card.querySelector(".material-options");
+        const selectedText = card.querySelector(".selected-material");
+
+        if (!imageFiles[itemName]) return;
+
+        const availableMaterials = imageFiles[itemName];
+
+        Object.keys(availableMaterials).forEach(function (materialKey, index) {
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "material-button";
+            button.textContent = materialNames[materialKey];
+
+            button.addEventListener("click", function () {
+
+                image.src =
+                    "images/tool_weapon/" + availableMaterials[materialKey];
+
+                image.style.display = "block";
+
+                image.onerror = function () {
+                    image.style.display = "none";
+                };
+
+                selectedText.textContent =
+                    materialNames[materialKey] + " " + itemNames[itemName];
+
+                optionsArea.querySelectorAll(".material-button")
+                    .forEach(function (otherButton) {
+                        otherButton.classList.remove("active");
+                    });
+
+                button.classList.add("active");
+            });
+
+            optionsArea.appendChild(button);
+
+            // 첫 번째 재료를 기본 선택
+            if (index === 0) {
+                button.click();
+            }
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

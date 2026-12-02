@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마인크래프트 월드 도감</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("worldSearch");
+    const filterButtons = document.querySelectorAll(".world-filter");
+    const countText = document.getElementById("worldSearchCount");
+
+    const cards = document.querySelectorAll(".world-entry");
+    const dimensions = document.querySelectorAll(".dimension-section");
+
+    let currentFilter = "all";
+
+    // 사진 공간 자동 생성
+    cards.forEach(function (card) {
+
+        const imagePath = card.dataset.image;
+
+        const imageArea = document.createElement("div");
+        imageArea.className = "world-image";
+
+        if (imagePath) {
+            const img = document.createElement("img");
+            img.src = imagePath;
+            img.alt = card.querySelector("h4")?.textContent || "월드 사진";
+
+            img.onerror = function () {
+                imageArea.innerHTML = `
+                    <div class="world-image-placeholder">
+                        <span>🖼️</span>
+                        사진을 추가해 주세요
+                    </div>
+                `;
+            };
+
+            imageArea.appendChild(img);
+
+        } else {
+            imageArea.innerHTML = `
+                <div class="world-image-placeholder">
+                    <span>🖼️</span>
+                    사진을 추가해 주세요
+                </div>
+            `;
+        }
+
+        const content = document.createElement("div");
+        content.className = "world-entry-content";
+
+        while (card.firstChild) {
+            content.appendChild(card.firstChild);
+        }
+
+        card.appendChild(imageArea);
+        card.appendChild(content);
+    });
+
+    // 검색 및 차원 필터
+    function filterWorld() {
+
+        const keyword = searchInput.value.trim().toLowerCase();
+
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+
+            const dimension = card.closest(".dimension-section");
+            const dimensionId = dimension.id;
+
+            const matchesKeyword =
+                card.textContent.toLowerCase().includes(keyword);
+
+            const matchesDimension =
+                currentFilter === "all" ||
+                dimensionId === currentFilter;
+
+            const visible = matchesKeyword && matchesDimension;
+
+            card.style.display = visible ? "" : "none";
+
+            if (visible) {
+                visibleCount++;
+            }
+        });
+
+        // 카드가 하나도 없는 소제목 숨기기
+        document.querySelectorAll(".world-subsection").forEach(function (section) {
+            const visibleCards = section.querySelectorAll(
+                ".world-entry:not([style*='display: none'])"
+            );
+
+            section.style.display =
+                visibleCards.length > 0 ? "" : "none";
+        });
+
+        // 해당 차원에 검색 결과가 없으면 차원 전체 숨기기
+        dimensions.forEach(function (dimension) {
+
+            const visibleCards = dimension.querySelectorAll(
+                ".world-entry:not([style*='display: none'])"
+            );
+
+            dimension.style.display =
+                visibleCards.length > 0 ? "" : "none";
+        });
+
+        if (visibleCount === 0) {
+            countText.textContent = "검색 결과가 없습니다.";
+        } else {
+            countText.textContent =
+                "검색 결과: " + visibleCount + "개";
+        }
+    }
+
+    searchInput.addEventListener("input", filterWorld);
+
+    filterButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            currentFilter = button.dataset.filter;
+
+            filterButtons.forEach(function (btn) {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            filterWorld();
+        });
+    });
+
+});
+</script>
+
+<header class="sub-header">
+    <button class="back-button" onclick="location.href='minecraft.html'">전페이지로</button>
+    <h1>월드 도감</h1>
+    <button class="home-button" onclick="location.href='index.html'">홈으로</button>
+</header>
+
+<button class="world-toc-toggle" id="worldTocToggle">목차 ☰</button>
+
+<nav class="world-toc-links" id="worldTocLinks">
+    <a href="#overworld">오버월드</a>
+    <a href="#overworld-biomes">오버월드 바이옴</a>
+    <a href="#overworld-structures">오버월드 건축물</a>
+    <a href="#nether">네더</a>
+    <a href="#nether-biomes">네더 바이옴</a>
+    <a href="#nether-structures">네더 건축물</a>
+    <a href="#end">엔드</a>
+    <a href="#end-biomes">엔드 바이옴</a>
+    <a href="#end-structures">엔드 건축물</a>
+</nav>
+
+<main class="content">
+
+    <section class="world-search-area">
+
+    <h2>월드 도감 검색</h2>
+
+    <input
+        type="search"
+        id="worldSearch"
+        placeholder="바이옴 또는 건축물 이름 검색..."
+        autocomplete="off"
+    >
+
+    <div class="world-filter-buttons">
+        <button class="world-filter active" data-filter="all">전체</button>
+        <button class="world-filter" data-filter="overworld">오버월드</button>
+        <button class="world-filter" data-filter="nether">네더</button>
+        <button class="world-filter" data-filter="end">엔드</button>
+    </div>
+
+    <p id="worldSearchCount">전체 항목을 표시합니다.</p>
+
+</section>
+
+    <!-- 오버월드 -->
+    <section class="dimension-section overworld-theme" id="overworld">
+        <div class="dimension-heading">
+            <span class="dimension-number">DIMENSION 01</span>
+            <h2>오버월드 (Overworld)</h2>
+            <p>플레이어가 처음 시작하는 세계. 다양한 지형과 생물, 자원이 존재하는 차원입니다.</p>
+        </div>
+
+        <div class="dimension-info">
+            <p><strong>이동 방법:</strong> 월드 생성 시 기본적으로 시작하는 차원</p>
+            <p><strong>주요 특징:</strong> 낮과 밤, 날씨 변화, 다양한 지상 및 지하 환경</p>
+            <p><strong>대표 자원:</strong> 나무, 돌, 철, 금, 다이아몬드 등</p>
+        </div>
+
+        <section class="world-subsection" id="overworld-biomes">
+            <h3>오버월드 바이옴</h3>
+            <p class="world-description">오버월드의 지형과 환경을 구분하는 지역입니다.</p>
+
+            <div class="world-entry-grid">
+
+                <article class="world-entry" data-image="images/biomes/overworld/plains.webp">
+                    <h4>평원 (Plains)</h4>
+                    <p>넓고 평평한 초원이 펼쳐진 지역입니다. 말, 소, 양 등이 등장하며 마을이 생성될 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/sunflower.webp">
+                    <h4>해바라기 평원 (Sunflower Plains)</h4>
+                    <p>해바라기가 넓게 자라는 평원입니다. 노란색 염료를 얻거나 꽃밭을 만들기 좋습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/forest.webp">
+                    <h4>숲 (Forest)</h4>
+                    <p>참나무와 자작나무 등이 자라는 숲입니다. 목재와 사과 등을 얻기 좋습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/birchforest.webp">
+                    <h4>자작나무 숲 (Birch Forest)</h4>
+                    <p>자작나무가 주로 자라는 숲으로 밝은 색상의 목재를 얻을 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/darkforestr.webp">
+                    <h4>어두운 숲 (Dark Forest)</h4>
+                    <p>짙은 나무가 빽빽하게 자라는 숲입니다. 삼림 대저택이 생성될 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/taiga.webp">
+                    <h4>타이가 (Taiga)</h4>
+                    <p>가문비나무가 자라는 숲입니다. 늑대와 여우 등이 등장할 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/snowyplains.webp">
+                    <h4>눈 덮인 평원 (Snowy Plains)</h4>
+                    <p>눈으로 덮인 넓은 평원입니다. 눈과 얼음이 많고 이글루가 생성될 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/desert.webp">
+                    <h4>사막 (Desert)</h4>
+                    <p>모래와 선인장이 특징인 건조한 지역입니다. 사막 사원과 사막 마을이 생성될 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/badland.webp">
+                    <h4>악지 (Badlands)</h4>
+                    <p>붉은색과 주황색 테라코타 지형이 특징입니다. 금광석을 비교적 많이 발견할 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/jungle.webp">
+                    <h4>정글 (Jungle)</h4>
+                    <p>거대한 나무와 덩굴이 많은 열대 지역입니다. 앵무새와 오셀롯 등이 등장하며 정글 사원이 생성될 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/bamboojungle.webp">
+                    <h4>대나무 정글 (Bamboo Jungle)</h4>
+                    <p>대나무가 빽빽하게 자라는 지역입니다. 판다가 등장할 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/savana.webp">
+                    <h4>사바나 (Savanna)</h4>
+                    <p>아카시아 나무와 넓은 초원이 특징입니다. 말과 라마 등이 등장할 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/swamp.webp">
+                    <h4>늪 (Swamp)</h4>
+                    <p>얕은 물과 진흙, 수련잎이 있는 습지입니다. 개구리와 슬라임이 등장할 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/mangroswamp.webp">
+                    <h4>맹그로브 늪 (Mangrove Swamp)</h4>
+                    <p>맹그로브 나무와 복잡한 뿌리가 특징입니다. 진흙과 맹그로브 목재를 얻을 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/ocean.webp">
+                    <h4>바다 (Ocean)</h4>
+                    <p>넓은 물로 이루어진 지역입니다. 물고기와 오징어, 돌고래 등이 등장할 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/warmocean.webp">
+                    <h4>따뜻한 바다 (Warm Ocean)</h4>
+                    <p>산호초와 열대어가 특징인 따뜻한 바다입니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/coldocean.webp">
+                    <h4>차가운 바다 (Cold Ocean)</h4>
+                    <p>차가운 물이 특징이며 대구와 연어 등을 발견할 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/frozenocean.webp">
+                    <h4>얼어붙은 바다 (Frozen Ocean)</h4>
+                    <p>얼음과 빙산이 생성되는 추운 바다입니다. 북극곰이 등장할 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/cherrygrove.webp">
+                    <h4>벚나무 숲 (Cherry Grove)</h4>
+                    <p>분홍색 꽃잎이 흩날리는 벚나무가 자라는 산악 지역입니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/JaggedPeaks.webp">
+                    <h4>뾰족한 봉우리 (Jagged Peaks)</h4>
+                    <p>높고 가파른 산봉우리입니다. 눈과 돌이 어우러진 험준한 지형입니다.</p>
+                </article>
+                <article class="world-entry" data-image="images/biomes/overworld/mushroom.webp">
+                    <h4>버섯 들판 (Mushroom Fields)</h4>
+                    <p>버섯 들판은 바다 한가운데 섬 형태로 생성되는 희귀한 생물 군계입니다. 지면 대부분이 균사체로 덮여 있으며 거대한 버섯과 버섯소가 서식합니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/lushcave.webp">
+                    <h4>무성한 동굴 (Lush Caves)</h4>
+                    <p>이끼와 발광 열매, 포자 꽃 등이 자라는 지하 동굴입니다. 아홀로틀이 등장할 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/dripstonecave.webp">
+                    <h4>점적석 동굴 (Dripstone Caves)</h4>
+                    <p>뾰족한 종유석과 석순이 생성되는 동굴입니다. 낙하와 충돌에 주의해야 합니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/overworld/deepdark.webp">
+                    <h4>딥 다크 (Deep Dark)</h4>
+                    <p>스컬크 블록이 생성되는 지하 바이옴입니다. 고대 도시가 생성될 수 있으며 워든을 조심해야 합니다.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="world-subsection" id="overworld-structures">
+            <h3>오버월드 건축물</h3>
+            <p class="world-description">탐험 중 발견할 수 있는 마을, 사원, 유적, 지하 시설 등입니다.</p>
+
+            <div class="world-entry-grid">
+
+                <article class="world-entry" data-image="images/structures/overworld/village.webp">
+                    <h4>마을 (Village)</h4>
+                    <p>주민들이 거주하는 마을입니다. 거래와 침대, 농작물 등을 이용할 수 있습니다.</p>
+                    <span class="world-tag">평원 · 사막 · 사바나 · 타이가 · 눈 덮인 평원 등</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/pillageroutpost.webp">
+
+                    <h4>약탈자 전초기지 (Pillager Outpost)</h4>
+                    <p>약탈자들이 지키는 감시탑입니다. 주변에 약탈자가 등장할 수 있습니다.</p>
+                    <span class="world-tag">여러 오버월드 바이옴</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/pyramid.webp">
+
+                    <h4>사막 피라미드 (Desert Pyramid)</h4>
+                    <p>사막에 생성되는 피라미드입니다. 내부 바닥 아래에는 함정과 보물 상자가 있습니다.</p>
+                    <span class="world-tag">사막</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/junglephyramid.webp">
+
+                    <h4>정글 사원 (Jungle Temple)</h4>
+                    <p>정글에 생성되는 돌 구조물입니다. 함정과 숨겨진 보물 상자가 있습니다.</p>
+                    <span class="world-tag">정글</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/mansion.webp">
+
+                    <h4>삼림 대저택 (Woodland Mansion)</h4>
+                    <p>어두운 숲에 생성되는 거대한 저택입니다. 변명자와 소환사가 등장합니다.</p>
+                    <span class="world-tag">어두운 숲</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/samphunt.webp">
+
+                    <h4>늪지 오두막 (Swamp Hut)</h4>
+                    <p>마녀가 등장하는 작은 오두막입니다. 늪에서 발견할 수 있습니다.</p>
+                    <span class="world-tag">늪</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/oceanmonument.webp">
+
+                    <h4>바다 유적 (Ocean Monument)</h4>
+                    <p>가디언과 엘더 가디언이 지키는 거대한 해저 구조물입니다.</p>
+                    <span class="world-tag">깊은 바다 계열</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/shipreack.webp">
+
+                    <h4>난파선 (Shipwreck)</h4>
+                    <p>바다나 해안에 생성되는 부서진 배입니다. 상자에서 다양한 아이템을 얻을 수 있습니다.</p>
+                    <span class="world-tag">바다 · 해안</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/oceanruin.webp">
+
+                    <h4>해저 폐허 (Ocean Ruins)</h4>
+                    <p>바닷속에 생성되는 작은 폐허입니다. 수중에서 보물 상자를 찾을 수 있습니다.</p>
+                    <span class="world-tag">바다</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/ancient city.webp">
+
+                    <h4>고대 도시 (Ancient City)</h4>
+                    <p>딥 다크에 생성되는 거대한 지하 도시입니다. 스컬크 감지기와 워든을 조심해야 합니다.</p>
+                    <span class="world-tag">딥 다크</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/mineshaft.webp">
+
+                    <h4>폐광 (Mineshaft)</h4>
+                    <p>지하에 생성되는 광산 시설입니다. 광물과 상자, 동굴 거미 생성기를 발견할 수 있습니다.</p>
+                    <span class="world-tag">오버월드 지하</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/stronghole.webp">
+
+                    <h4>요새 (Stronghold)</h4>
+                    <p>엔드 차원으로 이동할 수 있는 엔드 포털 방이 있는 지하 구조물입니다.</p>
+                    <span class="world-tag">오버월드 지하</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/trialchambers.webp">
+
+                    <h4>시련의 회당 (Trial Chambers)</h4>
+                    <p>구리와 응회암으로 이루어진 지하 전투 시설입니다. 시련 생성기와 금고가 있습니다.</p>
+                    <span class="world-tag">오버월드 지하</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/trailruins.webp">
+
+                    <h4>고고학적 발굴지 (Trail Ruins)</h4>
+                    <p>오래된 정착지의 흔적을 닮은 구조물입니다. 수상한 자갈을 붓으로 털어 유물을 찾을 수 있습니다.</p>
+                    <span class="world-tag">일부 숲 · 타이가 계열</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/overworld/buriedtreasure.webp">
+
+                    <h4>매장된 보물 (Buried Treasure)</h4>
+                    <p>보물 지도를 따라 땅속을 파면 발견할 수 있는 보물 상자입니다.</p>
+                    <span class="world-tag">해안 주변</span>
+                </article>
+
+            </div>
+        </section>
+    </section>
+
+    <!-- 네더 -->
+    <section class="dimension-section nether-theme" id="nether">
+        <div class="dimension-heading">
+            <span class="dimension-number">DIMENSION 02</span>
+            <h2>네더 (The Nether)</h2>
+            <p>용암과 위험한 몬스터가 가득한 지옥 같은 차원입니다.</p>
+        </div>
+
+        <div class="dimension-info">
+            <p><strong>이동 방법:</strong> 오버월드에서 네더 포털 이용</p>
+            <p><strong>주요 특징:</strong> 용암 바다, 위험한 몬스터, 독특한 지형</p>
+            <p><strong>대표 자원:</strong> 네더랙, 네더 석영, 고대 잔해, 발광석 등</p>
+        </div>
+
+        <section class="world-subsection" id="nether-biomes">
+            <h3>네더 바이옴</h3>
+            <div class="world-entry-grid">
+
+                <article class="world-entry" data-image="images/biomes/nether/netherwaste.webp">
+                    <h4>네더의 황무지 (Nether Wastes)</h4>
+                    <p>네더랙이 넓게 펼쳐진 기본적인 네더 지역입니다. 좀비화 피글린과 가스트 등이 등장할 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/nether/crimsonforest.webp">
+                    <h4>진홍빛 숲 (Crimson Forest)</h4>
+                    <p>붉은색 균사체와 진홍빛 나무가 자라는 숲입니다. 호글린과 피글린이 등장합니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/nether/warpedforest.webp">
+                    <h4>뒤틀린 숲 (Warped Forest)</h4>
+                    <p>청록색 계열의 나무와 균사체가 자라는 숲입니다. 엔더맨이 자주 등장하는 지역입니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/nether/soulsandvalley.webp">
+                    <h4>영혼 모래 골짜기 (Soul Sand Valley)</h4>
+                    <p>영혼 모래와 영혼 흙이 넓게 분포합니다. 가스트와 스켈레톤이 등장할 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/nether/basalt.webp">
+                    <h4>현무암 삼각주 (Basalt Deltas)</h4>
+                    <p>현무암 기둥과 흑암이 많은 화산 지형입니다. 마그마 큐브가 등장할 수 있습니다.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="world-subsection" id="nether-structures">
+            <h3>네더 건축물</h3>
+            <div class="world-entry-grid">
+
+                <article class="world-entry" data-image="images/structures/nether/fortress.jpeg">
+
+                    <h4>네더 요새 (Nether Fortress)</h4>
+                    <p>네더 벽돌로 이루어진 거대한 요새입니다. 블레이즈 생성기와 네더 사마귀를 찾을 수 있습니다.</p>
+                    <span class="world-tag">네더 여러 바이옴</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/nether/bastion.jpeg">
+
+                    <h4>보루 잔해 (Bastion Remnant)</h4>
+                    <p>흑암으로 이루어진 거대한 요새 유적입니다. 피글린과 피글린 야수가 지키고 있으며 다양한 보물이 있습니다.</p>
+                    <span class="world-tag">황무지 · 진홍빛 숲 · 뒤틀린 숲 · 영혼 모래 골짜기</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/nether/ruinedportal.jpeg">
+
+                    <h4>폐허가 된 네더 포탈 (Ruined Portal)</h4>
+                    <p>완성되지 않은 네더 포탈입니다. 주변 상자에서 금 장비와 여러 아이템을 얻을 수 있습니다.</p>
+                    <span class="world-tag">네더 여러 바이옴</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/nether/fossil.jpeg">
+
+                    <h4>네더 화석 (Nether Fossil)</h4>
+                    <p>뼈 블록으로 이루어진 화석 형태의 지형 구조물입니다.</p>
+                    <span class="world-tag">영혼 모래 골짜기</span>
+                </article>
+
+            </div>
+        </section>
+    </section>
+
+    <!-- 엔드 -->
+    <section class="dimension-section end-theme" id="end">
+        <div class="dimension-heading">
+            <span class="dimension-number">DIMENSION 03</span>
+            <h2>엔드 (The End)</h2>
+            <p>엔더 드래곤이 기다리는 신비로운 차원입니다. 공허 위에 떠 있는 섬들이 특징입니다.</p>
+        </div>
+
+        <div class="dimension-info">
+            <p><strong>이동 방법:</strong> 오버월드 요새의 엔드 포털 이용</p>
+            <p><strong>주요 특징:</strong> 엔드 스톤 섬, 엔더맨, 공허</p>
+            <p><strong>대표 자원:</strong> 엔드 스톤, 후렴과, 셜커 껍데기 등</p>
+        </div>
+
+        <section class="world-subsection" id="end-biomes">
+            <h3>엔드 바이옴</h3>
+            <div class="world-entry-grid">
+
+                <article class="world-entry" data-image="images/biomes/end/end.webp">
+                    <h4>엔드 (The End)</h4>
+                    <p>엔드에 처음 도착하는 중심 섬이 있는 바이옴입니다. 엔더 드래곤과 흑요석 기둥이 존재합니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/end/smallisland.webp">
+                    <h4>작은 엔드 섬 (Small End Islands)</h4>
+                    <p>바깥쪽 엔드에 흩어져 있는 작은 섬들입니다. 엔드 스톤으로 이루어져 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/end/endmidland.webp">
+                    <h4>엔드 중간지대 (End Midlands)</h4>
+                    <p>바깥쪽 섬의 중간 높이 지역입니다. 엔드 도시가 생성될 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/end/endhigh.webp">
+                    <h4>엔드 고지대 (End Highlands)</h4>
+                    <p>바깥쪽 섬의 높은 지역입니다. 엔드 도시와 후렴과 식물을 발견할 수 있습니다.</p>
+                </article>
+
+                <article class="world-entry" data-image="images/biomes/end/endbarret.webp">
+                    <h4>엔드 불모지 (End Barrens)</h4>
+                    <p>바깥쪽 큰 섬의 가장자리 지역입니다. 비교적 평평하고 특별한 식물이 적습니다.</p>
+                </article>
+
+            </div>
+
+            <p class="overview-note">
+                ※ 자바 에디션은 엔드 바이옴을 세부적으로 구분합니다.
+                베드락 에디션은 엔드 바이옴을 하나의 바이옴으로 분류합니다.
+            </p>
+        </section>
+
+        <section class="world-subsection" id="end-structures">
+            <h3>엔드 건축물 및 주요 지형</h3>
+            <div class="world-entry-grid">
+
+                <article class="world-entry" data-image="images/structures/end/endcity.jpg">
+
+                    <h4>엔드 도시 (End City)</h4>
+                    <p>바깥쪽 엔드 섬에 생성되는 높은 탑 형태의 구조물입니다. 셜커가 지키고 있으며 귀중한 전리품이 있습니다.</p>
+                    <span class="world-tag">엔드 중간지대 · 엔드 고지대</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/end/endship.jpeg">
+
+                    <h4>엔드 선박 (End Ship)</h4>
+                    <p>엔드 도시 근처에 생성될 수 있는 배입니다. 내부에서 겉날개와 용의 머리 등을 찾을 수 있습니다.</p>
+                    <span class="world-tag">엔드 도시 주변</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/end/obsidianpillar.jpeg">
+
+                    <h4>흑요석 기둥 (Obsidian Pillars)</h4>
+                    <p>중심 섬에 세워진 거대한 흑요석 기둥입니다. 꼭대기에 엔드 수정이 있어 엔더 드래곤을 회복시킵니다.</p>
+                    <span class="world-tag">중심 섬</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/end/exitportal.jpeg">
+
+                    <h4>출구 포털 (Exit Portal)</h4>
+                    <p>엔더 드래곤을 처치하면 이용할 수 있는 귀환 포털입니다. 오버월드로 돌아갈 수 있습니다.</p>
+                    <span class="world-tag">중심 섬</span>
+                </article>
+
+                <article class="world-entry" data-image="images/structures/end/gateway.jpeg">
+
+                    <h4>엔드 게이트웨이 (End Gateway)</h4>
+                    <p>엔더 드래곤 처치 후 생성되는 작은 포털입니다. 바깥쪽 엔드 섬으로 이동할 수 있습니다.</p>
+                    <span class="world-tag">중심 섬 주변 · 바깥쪽 섬</span>
+                </article>
+
+            </div>
+        </section>
+    </section>
+
+    <p class="overview-note">
+        ※ 바이옴과 구조물의 생성 조건은 게임 버전과 에디션에 따라 다를 수 있습니다.
+        일부 구조물은 특정 바이옴이 아닌 여러 지역에서 생성됩니다.
+    </p>
+
+</main>
+
+<script>
+    const worldTocToggle = document.getElementById("worldTocToggle");
+    const worldTocLinks = document.getElementById("worldTocLinks");
+
+    worldTocToggle.addEventListener("click", function () {
+        worldTocLinks.classList.toggle("active");
+    });
+
+    worldTocLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            worldTocLinks.classList.remove("active");
+        });
+    });
+</script>
+
+</body>
+</html>
