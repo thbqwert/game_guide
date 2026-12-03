@@ -262,7 +262,7 @@ body {
 
 /* 설명 박스 */
 .info-panel {
-   margin: 0 0 13px;
+  margin-bottom: 15px;
   padding: 22px 25px;
   border-left: 5px solid #777777;
   border-radius: 7px;
