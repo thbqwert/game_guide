@@ -1,0 +1,426 @@
+
+/* ==============================
+   Once Human 전용 CSS
+   기존 style.css와 별도로 사용
+============================== */
+
+/* 기본 설정 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eeeeee;
+  color: #222222;
+  font-family: Arial, "Malgun Gothic", sans-serif;
+  line-height: 1.8;
+}
+
+/* 상단 헤더 */
+.sub-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 25px;
+  background: #222222;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.sub-header h1 {
+  margin: 0;
+  font-size: 22px;
+  text-align: center;
+}
+
+.back-button,
+.home-button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #444444;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.back-button:hover,
+.home-button:hover {
+  background: #666666;
+}
+/* 해더및 사진 */
+.oncehuman-hero {
+  min-height: 320px;
+  margin: 20px auto 30px;
+  padding: 45px 25px;
+  border-radius: 15px;
+  box-sizing: border-box;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* 사진 위 어두운 효과 */
+.oncehuman-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+}
+
+.oncehuman-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 페이지별 배경 사진 */
+.main-hero {
+  background-image: url("oncehuman/oncehuman_main.webp");
+}
+
+.story-hero {
+  background-image: url("oncehuman/oncehuman_story.jpg");
+}
+
+.system-hero {
+  background-image: url("oncehuman/oncehuman_system.jpg");
+}
+
+.goal-hero {
+  background-image: url("oncehuman/oncehuman_purpose.jpg");
+}
+
+
+
+/* 전체 콘텐츠 */
+.page-container {
+  width: 92%;
+  max-width: 1050px;
+  margin: 30px auto;
+}
+
+/* 첫 소개 영역 */
+    .once-intro {
+    padding: 45px 35px;
+    margin-bottom: 30px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #292929, #555555);
+    color: white;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.once-intro .eyebrow {
+  margin: 0 0 10px;
+  color: #d0d0d0;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.once-intro h2 {
+  margin: 0 0 15px;
+  font-size: 36px;
+}
+
+.once-intro > p:not(.eyebrow) {
+  max-width: 750px;
+  margin: 0 auto;
+  color: #eeeeee;
+}
+
+.intro-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 25px;
+}
+
+.intro-tags span {
+  padding: 5px 13px;
+  border: 1px solid #888888;
+  border-radius: 20px;
+  color: white;
+  font-size: 13px;
+}
+
+/* 콘텐츠 구역 */
+.once-section {
+  padding: 28px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.once-section > h2 {
+  padding-bottom: 12px;
+  margin: 0 0 20px;
+  border-bottom: 2px solid #eeeeee;
+  font-size: 24px;
+}
+
+.section-description {
+  margin-top: -10px;
+  margin-bottom: 25px;
+  color: #666666;
+}
+
+/* 카드 그리드 */
+.once-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* 기본 카드 */
+.once-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+  border-radius: 11px;
+  background: #fafafa;
+  color: #222222;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.once-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.10);
+}
+
+.once-card h3 {
+  margin: 8px 0;
+  font-size: 19px;
+}
+
+.once-card p {
+  margin: 0 0 15px;
+  color: #555555;
+  font-size: 14px;
+}
+
+.card-icon {
+  margin-bottom: 5px;
+  font-size: 32px;
+}
+
+.card-number {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  color: #bbbbbb;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.card-link {
+  margin-top: auto;
+  color: #555555;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* 메인 페이지 메뉴 카드 */
+.story-card {
+  border-top: 5px solid #a77b56;
+}
+
+.system-card {
+  border-top: 5px solid #718b9b;
+}
+
+.goal-card {
+  border-top: 5px solid #a47b91;
+}
+
+.beginner-card {
+  border-top: 5px solid #7d9b78;
+}
+
+/* 설명 박스 */
+.info-panel {
+  padding: 22px 25px;
+  border-left: 5px solid #777777;
+  border-radius: 7px;
+  background: #f5f5f5;
+}
+
+.info-panel p {
+  margin: 0 0 13px;
+}
+
+.info-panel p:last-child {
+  margin-bottom: 0;
+}
+
+/* 초보자 단계별 목록 */
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 17px;
+  border-radius: 9px;
+  background: #f6f6f6;
+}
+
+.step-item > span {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #333333;
+  color: white;
+  font-weight: bold;
+}
+
+.step-item h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.step-item p {
+  margin: 0;
+  color: #555555;
+  font-size: 14px;
+}
+
+/* 안내 문구 */
+.notice {
+  padding: 12px 16px;
+  border-radius: 7px;
+  background: #f2f2f2;
+  color: #666666;
+  font-size: 13px;
+}
+
+/* 마지막 강조 구역 */
+.final-message {
+  background: #333333;
+  color: white;
+  text-align: center;
+}
+
+.final-message > h2 {
+  border-bottom-color: #555555;
+}
+
+.final-message p {
+  color: #eeeeee;
+}
+
+/* 페이지 이동 */
+.page-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.page-navigation a {
+  padding: 11px 18px;
+  border-radius: 7px;
+  background: #333333;
+  color: white;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.page-navigation a:hover {
+  background: #555555;
+}
+
+/* 하단 */
+.once-footer {
+  padding: 25px;
+  background: #222222;
+  color: #cccccc;
+  text-align: center;
+  font-size: 13px;
+}
+
+.once-footer p {
+  margin: 0;
+}
+
+/* 모바일 화면 */
+@media (max-width: 600px) {
+  .sub-header {
+    padding: 12px 10px;
+    gap: 6px;
+  }
+
+  .sub-header h1 {
+    font-size: 16px;
+  }
+
+  .back-button,
+  .home-button {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  .page-container {
+    width: 94%;
+    margin: 18px auto;
+  }
+
+  .once-intro {
+    padding: 35px 20px;
+  }
+
+  .once-intro h2 {
+    font-size: 28px;
+  }
+
+  .once-section {
+    padding: 20px;
+  }
+
+  .once-section > h2 {
+    font-size: 21px;
+  }
+
+  .once-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-navigation {
+    flex-direction: column;
+  }
+
+  .page-navigation a {
+    text-align: center;
+  }
+}
