@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sons of the Forest - 건축 가이드</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sons-style-addition.css">
+</head>
+
+<body>
+
+<header class="sub-header">
+    <button class="back-button" onclick="location.href='sons.html'">전페이지로</button>
+    <h1>건축 가이드</h1>
+    <button class="home-button" onclick="location.href='index.html'">홈으로</button>
+</header>
+
+<nav class="sons-nav">
+    <a href="sons.html">메인</a>
+    <a href="sons-character.html">캐릭터·적</a>
+    <a href="sons-equipment.html">무기·갑옷·아이템</a>
+    <a href="sons-building.html">건축</a>
+    <a href="sons-system.html">게임 시스템</a>
+    <a href="sons-survival.html">생존</a>
+    <a href="sons-story.html">스토리</a>
+    <a href="sons-locations.html">동굴·장소</a>
+</nav>
+
+<main class="sons-building-page">
+
+    <!-- 메인 배너 -->
+    <section class="sons-building-hero">
+        <div class="sons-building-hero-content">
+            <span>SONS OF THE FOREST GUIDE</span>
+            <h2>건축 가이드</h2>
+            <p>
+                숲에서 살아남기 위한 나만의 거점을 만들어 보세요.
+                통나무와 다양한 재료를 활용한 기본 건축부터
+                자유 건축, 방어 시설과 함정까지 알아봅니다.
+            </p>
+            <a href="#building-basic" class="sons-building-hero-button">
+                건축 가이드 시작하기
+            </a>
+        </div>
+    </section>
+
+    <!-- 목차 -->
+    <nav class="sons-building-toc">
+        <a href="#building-basic">건축 기본</a>
+        <a href="#building-materials">건축 재료</a>
+        <a href="#building-manual">설계도 건축</a>
+        <a href="#building-free">자유 건축</a>
+        <a href="#building-structures">주요 구조물</a>
+        <a href="#building-defense">방어 시설</a>
+        <a href="#building-traps">함정</a>
+        <a href="#building-storage">보관 시설</a>
+        <a href="#building-light">조명 및 편의 시설</a>
+        <a href="#building-tips">건축 팁</a>
+        <a href="#building-plan">추천 건축 순서</a>
+    </nav>
+
+    <!-- 01 건축 기본 -->
+    <section class="sons-building-section" id="building-basic">
+        <span class="sons-building-label">01 / BASIC</span>
+        <h2>건축 기본</h2>
+
+        <p class="sons-building-intro">
+            건축은 생존에 필요한 거점을 만들고 적의 공격으로부터
+            자신을 보호하는 중요한 시스템입니다.
+            주변 환경과 지형을 고려해 안전한 장소를 선택하는 것이 좋습니다.
+        </p>
+
+        <div class="sons-building-card-grid">
+
+            <article class="sons-building-card">
+                <span>LOCATION</span>
+                <h3>장소 선택</h3>
+                <p>
+                    물을 구하기 쉽고 자원이 풍부하며,
+                    주변 지형을 활용할 수 있는 장소를 선택합니다.
+                </p>
+            </article>
+
+            <article class="sons-building-card">
+                <span>RESOURCE</span>
+                <h3>재료 수집</h3>
+                <p>
+                    나무와 돌, 막대기 등 건축에 필요한 재료를
+                    주변에서 수집합니다.
+                </p>
+            </article>
+
+            <article class="sons-building-card">
+                <span>CONSTRUCTION</span>
+                <h3>거점 건설</h3>
+                <p>
+                    바닥과 벽, 지붕 등을 구성해 생활할 수 있는
+                    기본 거점을 만듭니다.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 02 건축 재료 -->
+    <section class="sons-building-section" id="building-materials">
+        <span class="sons-building-label">02 / MATERIALS</span>
+        <h2>건축 재료</h2>
+
+        <p class="sons-building-intro">
+            건축물의 종류와 형태에 따라 필요한 재료가 달라집니다.
+            재료를 미리 모아두면 건축 과정을 더 편하게 진행할 수 있습니다.
+        </p>
+
+        <div class="sons-building-material-grid">
+
+            <article class="sons-building-material">
+                <div class="sons-building-material-icon">🌲</div>
+                <h3>통나무</h3>
+                <p>
+                    나무를 벌목해 얻을 수 있는 기본 건축 재료입니다.
+                    바닥과 벽, 기둥, 지붕 등을 구성하는 데 사용합니다.
+                </p>
+                <small>주요 용도 : 기본 구조물 제작</small>
+            </article>
+
+            <article class="sons-building-material">
+                <div class="sons-building-material-icon">🪨</div>
+                <h3>돌</h3>
+                <p>
+                    지면에서 수집할 수 있는 재료입니다.
+                    돌을 사용하는 구조물과 일부 방어 시설에 활용합니다.
+                </p>
+                <small>주요 용도 : 돌 구조물 및 시설</small>
+            </article>
+
+            <article class="sons-building-material">
+                <div class="sons-building-material-icon">🪵</div>
+                <h3>막대기</h3>
+                <p>
+                    숲에서 수집할 수 있는 재료입니다.
+                    간단한 구조물과 일부 제작 시설에 사용합니다.
+                </p>
+                <small>주요 용도 : 간단한 구조물 및 제작</small>
+            </article>
+
+            <article class="sons-building-material">
+                <div class="sons-building-material-icon">🦴</div>
+                <h3>기타 재료</h3>
+                <p>
+                    뼈와 천, 밧줄 등은 일부 제작 및 건축 관련
+                    시설을 구성할 때 활용할 수 있습니다.
+                </p>
+                <small>주요 용도 : 제작 및 시설 구성</small>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 03 설계도 건축 -->
+    <section class="sons-building-section" id="building-manual">
+        <span class="sons-building-label">03 / BLUEPRINT</span>
+        <h2>설계도 건축</h2>
+
+        <p class="sons-building-intro">
+            설계도를 이용하면 미리 정해진 형태의 구조물을 배치하고
+            필요한 재료를 채워 건축할 수 있습니다.
+        </p>
+
+        <div class="sons-building-step-list">
+
+            <article>
+                <b>STEP 01</b>
+                <h3>설계도 선택</h3>
+                <p>건축 안내서에서 원하는 구조물의 설계도를 선택합니다.</p>
+            </article>
+
+            <article>
+                <b>STEP 02</b>
+                <h3>설치 위치 지정</h3>
+                <p>주변 지형과 공간을 확인하고 구조물을 배치합니다.</p>
+            </article>
+
+            <article>
+                <b>STEP 03</b>
+                <h3>필요한 재료 수집</h3>
+                <p>설계도에 표시된 재료를 준비합니다.</p>
+            </article>
+
+            <article>
+                <b>STEP 04</b>
+                <h3>건축 완성</h3>
+                <p>필요한 재료를 채워 구조물을 완성합니다.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 04 자유 건축 -->
+    <section class="sons-building-section" id="building-free">
+        <span class="sons-building-label">04 / FREE BUILDING</span>
+        <h2>자유 건축</h2>
+
+        <p class="sons-building-intro">
+            자유 건축은 통나무와 돌 등의 재료를 직접 배치해
+            원하는 모양으로 구조물을 만드는 방식입니다.
+            정해진 설계도에 얽매이지 않고 거점의 형태를 자유롭게 구성할 수 있습니다.
+        </p>
+
+        <div class="building-result-grid">
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/free/log-placement.jpg"
+                    alt="통나무 배치 결과물"
+                    loading="lazy"
+                >
+                <h3>통나무 배치</h3>
+                <p>
+                    통나무를 바닥과 기둥, 벽 등의 형태로 배치해
+                    기본 골격을 만듭니다.
+                </p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/free/log-processing.jpg"
+                    alt="통나무 가공 결과물"
+                    loading="lazy"
+                >
+                <h3>통나무 가공</h3>
+                <p>
+                    도끼를 이용해 통나무를 필요한 형태와
+                    길이로 가공합니다.
+                </p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/free/wall-roof.jpg"
+                    alt="벽과 지붕 건축 결과물"
+                    loading="lazy"
+                >
+                <h3>벽과 지붕 구성</h3>
+                <p>
+                    기둥과 벽을 연결하고 지붕을 올려
+                    내부 공간을 완성합니다.
+                </p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/free/expansion.jpg"
+                    alt="건축 확장 결과물"
+                    loading="lazy"
+                >
+                <h3>확장과 변경</h3>
+                <p>
+                    기존 구조물에 공간을 추가하거나
+                    필요 없는 부분을 해체해 다시 구성합니다.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 05 주요 구조물 -->
+    <section class="sons-building-section" id="building-structures">
+        <span class="sons-building-label">05 / STRUCTURES</span>
+        <h2>주요 구조물</h2>
+
+        <p class="sons-building-intro">
+            거점의 목적에 따라 다양한 구조물을 만들 수 있습니다.
+            생활 공간과 작업 공간을 구분하면 거점을 관리하기 편리합니다.
+        </p>
+
+        <div class="building-result-grid">
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/structures/shelter.jpg"
+                    alt="은신처 결과물"
+                    loading="lazy"
+                >
+                <h3>은신처</h3>
+                <p>잠을 자거나 저장을 위한 기본적인 생활 공간입니다.</p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/structures/house.jpg"
+                    alt="주거 공간 결과물"
+                    loading="lazy"
+                >
+                <h3>주거 공간</h3>
+                <p>벽과 지붕을 구성해 생활할 수 있는 공간을 만듭니다.</p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/structures/watchtower.jpg"
+                    alt="감시탑 결과물"
+                    loading="lazy"
+                >
+                <h3>감시탑</h3>
+                <p>높은 위치에서 주변을 살피고 경계할 수 있는 구조물입니다.</p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/structures/bridge.jpg"
+                    alt="다리 결과물"
+                    loading="lazy"
+                >
+                <h3>다리</h3>
+                <p>강이나 지형의 단차를 연결해 이동할 수 있도록 구성합니다.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 06 방어 시설 -->
+    <section class="sons-building-section" id="building-defense">
+        <span class="sons-building-label">06 / DEFENSE</span>
+        <h2>방어 시설</h2>
+
+        <p class="sons-building-intro">
+            거점을 안전하게 유지하려면 주변 환경과 적의 접근 경로를
+            고려해 방어 시설을 배치하는 것이 좋습니다.
+        </p>
+
+        <div class="building-result-grid">
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/defense/wall.jpg"
+                    alt="방어벽 결과물"
+                    loading="lazy"
+                >
+                <h3>방어벽</h3>
+                <p>거점 주변에 벽을 설치해 외부의 접근을 막습니다.</p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/defense/gate.jpg"
+                    alt="방어문 결과물"
+                    loading="lazy"
+                >
+                <h3>출입문</h3>
+                <p>거점의 출입구를 관리하고 이동 경로를 구분합니다.</p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/defense/spike-wall.jpg"
+                    alt="가시 방어 시설 결과물"
+                    loading="lazy"
+                >
+                <h3>가시 방어 시설</h3>
+                <p>접근하는 적을 견제할 수 있도록 방어 구조를 구성합니다.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 07 함정 -->
+    <section class="sons-building-section" id="building-traps">
+        <span class="sons-building-label">07 / TRAPS</span>
+        <h2>함정</h2>
+
+        <p class="sons-building-intro">
+            함정은 적의 이동 경로를 고려해 설치하는 방어 수단입니다.
+            거점 주변이나 좁은 통로에 배치하면 방어에 도움이 됩니다.
+        </p>
+
+        <div class="building-result-grid">
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/traps/basic-trap.jpg"
+                    alt="기본 함정 결과물"
+                    loading="lazy"
+                >
+                <h3>기본 함정</h3>
+                <p>주변의 적이 접근하는 경로에 설치하는 함정입니다.</p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/traps/bone-maker.jpg"
+                    alt="본 메이커 함정 결과물"
+                    loading="lazy"
+                >
+                <h3>본 메이커</h3>
+                <p>적을 제압하고 자원을 얻는 데 활용할 수 있는 함정입니다.</p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/traps/fly-swatter.jpg"
+                    alt="플라이 스와터 함정 결과물"
+                    loading="lazy"
+                >
+                <h3>플라이 스와터</h3>
+                <p>적의 접근을 막기 위해 설치하는 함정입니다.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 08 보관 시설 -->
+    <section class="sons-building-section" id="building-storage">
+        <span class="sons-building-label">08 / STORAGE</span>
+        <h2>보관 시설</h2>
+
+        <p class="sons-building-intro">
+            수집한 재료와 자원을 종류별로 정리하면
+            필요한 물품을 빠르게 찾고 거점을 효율적으로 관리할 수 있습니다.
+        </p>
+
+        <div class="building-result-grid">
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/storage/log-holder.jpg"
+                    alt="통나무 보관대"
+                    loading="lazy"
+                >
+                <h3>통나무 보관대</h3>
+                <p>건축에 필요한 통나무를 보관합니다.</p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/storage/stick-holder.jpg"
+                    alt="막대기 보관대"
+                    loading="lazy"
+                >
+                <h3>막대기 보관대</h3>
+                <p>수집한 막대기를 정리하고 보관합니다.</p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/storage/stone-holder.jpg"
+                    alt="돌 보관대"
+                    loading="lazy"
+                >
+                <h3>돌 보관대</h3>
+                <p>건축과 제작에 필요한 돌을 보관합니다.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 09 조명 및 편의 시설 -->
+    <section class="sons-building-section" id="building-light">
+        <span class="sons-building-label">09 / LIGHT & UTILITY</span>
+        <h2>조명 및 편의 시설</h2>
+
+        <p class="sons-building-intro">
+            거점 내부를 밝히고 생활에 필요한 시설을 배치하면
+            밤에도 편리하게 거점을 이용할 수 있습니다.
+        </p>
+
+        <div class="building-result-grid">
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/utility/torch.jpg"
+                    alt="횃불 조명"
+                    loading="lazy"
+                >
+                <h3>조명</h3>
+                <p>거점 내부와 주변을 밝히는 데 사용합니다.</p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/utility/drying-rack.jpg"
+                    alt="건조대"
+                    loading="lazy"
+                >
+                <h3>건조대</h3>
+                <p>식량을 건조하고 보관하는 데 활용합니다.</p>
+            </article>
+
+            <article class="building-result-card">
+                <img
+                    src="sons/building/utility/garden.jpg"
+                    alt="재배 공간"
+                    loading="lazy"
+                >
+                <h3>재배 공간</h3>
+                <p>식량 확보를 위한 재배 시설을 구성합니다.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 10 건축 팁 -->
+    <section class="sons-building-section" id="building-tips">
+        <span class="sons-building-label">10 / BUILDING TIPS</span>
+        <h2>건축 팁</h2>
+
+        <div class="sons-building-tip-list">
+
+            <article>
+                <b>TIP 01</b>
+                <div>
+                    <h3>물과 가까운 장소 선택</h3>
+                    <p>물을 구하기 편한 장소에 거점을 만들면 생존 관리가 수월합니다.</p>
+                </div>
+            </article>
+
+            <article>
+                <b>TIP 02</b>
+                <div>
+                    <h3>주변 지형 활용</h3>
+                    <p>절벽이나 강, 좁은 길 등 자연 지형을 방어에 활용할 수 있습니다.</p>
+                </div>
+            </article>
+
+            <article>
+                <b>TIP 03</b>
+                <div>
+                    <h3>공간을 나누어 건축</h3>
+                    <p>생활 공간과 재료 보관 공간, 작업 공간을 구분하면 편리합니다.</p>
+                </div>
+            </article>
+
+            <article>
+                <b>TIP 04</b>
+                <div>
+                    <h3>확장 공간 확보</h3>
+                    <p>처음부터 모든 공간을 채우기보다 나중에 확장할 여유를 남겨둡니다.</p>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="sons-building-note">
+            <strong>건축 시 참고 사항</strong>
+            <p>
+                구조물의 설치 가능 여부와 필요한 재료는 지형 및 건축 방식에 따라
+                달라질 수 있습니다. 실제 배치와 건축 가능 여부는 게임 내 안내서를
+                기준으로 확인하세요.
+            </p>
+        </div>
+    </section>
+
+    <!-- 11 추천 건축 순서 -->
+    <section class="sons-building-section" id="building-plan">
+        <span class="sons-building-label">11 / BUILDING PLAN</span>
+        <h2>추천 건축 순서</h2>
+
+        <div class="sons-building-step-list">
+
+            <article>
+                <b>FIRST</b>
+                <h3>기본 은신처 만들기</h3>
+                <p>잠을 자고 저장할 수 있는 기본 공간을 마련합니다.</p>
+            </article>
+
+            <article>
+                <b>SECOND</b>
+                <h3>재료 보관 시설 만들기</h3>
+                <p>통나무와 막대기, 돌 등 자원을 정리할 공간을 준비합니다.</p>
+            </article>
+
+            <article>
+                <b>THIRD</b>
+                <h3>주거 공간 확장하기</h3>
+                <p>벽과 지붕을 구성하고 필요한 생활 공간을 추가합니다.</p>
+            </article>
+
+            <article>
+                <b>FOURTH</b>
+                <h3>방어 시설 설치하기</h3>
+                <p>방어벽과 함정 등을 활용해 거점 주변을 정비합니다.</p>
+            </article>
+
+            <article>
+                <b>FINAL</b>
+                <h3>편의 시설 추가하기</h3>
+                <p>조명과 작업 공간 등 필요한 시설을 추가해 거점을 완성합니다.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <footer class="sons-building-footer">
+        <p>SONS OF THE FOREST SURVIVAL GUIDE</p>
+        <a href="sons.html">메인 페이지로 돌아가기</a>
+    </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>캐릭터 및 생물 도감 | Sons of the Forest</title>
+      <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="sons-style-addition.css">
+</head>
+<body>
+  <header class="sub-header">
+  <button class="back-button" onclick="location.href='sons.html'">전페이지로</button>
+  <h1>Sons of the Forest - 장비 도감</h1>
+  <button class="home-button" onclick="location.href='index.html'">홈으로</button>
+</header>
+
+<nav class="sons-nav">
+  <a href="sons.html">메인</a>
+  <a href="sons-character.html">캐릭터·적</a>
+  <a href="sons-equipment.html">무기·갑옷·아이템</a>
+  <a href="sons-building.html">건축</a>
+  <a href="sons-system.html">게임 시스템</a>
+  <a href="sons-survival.html">생존</a>
+  <a href="sons-story.html">스토리</a>
+  <a href="sons-locations.html">동굴·장소</a>
+</nav>
+
+  <main class="sons-entity-page">
+    <section class="sons-entity-intro">
+      <p class="sons-eyebrow">ENTITY ENCYCLOPEDIA</p>
+      <h2>캐릭터 · 적 · 동물 도감</h2>
+      <p>궁금한 분류를 눌러 목록을 펼친 다음, 이름을 선택하면 사진과 상세 정보를 확인할 수 있습니다.</p>
+    </section>
+
+    <section class="sons-entity-layout">
+      <aside class="sons-entity-menu" aria-label="도감 분류">
+        <h3>도감 목록</h3>
+        <div id="entityCategories"></div>
+      </aside>
+
+      <section class="sons-entity-detail" aria-live="polite">
+        <div class="sons-detail-heading">
+          <div>
+            <p class="sons-eyebrow">SELECTED ENTITY</p>
+            <h2 id="entityName">켈빈</h2>
+            <p id="entityCategory" class="sons-entity-category">주요 인물</p>
+          </div>
+          <span class="sons-detail-mark">도감 정보</span>
+        </div>
+
+        <div class="sons-detail-image-wrap">
+          <img id="entityImage" src="sons/character/kevin.webp" alt="켈빈 이미지"
+               onerror="this.hidden=true; document.getElementById('entityImageFallback').hidden=false;">
+          <div id="entityImageFallback" class="sons-image-fallback">
+            <span>IMAGE</span>
+            <p>이 엔터티의 이미지를 추가하면 여기에 표시됩니다.</p>
+          </div>
+        </div>
+
+        <div class="sons-detail-content">
+          <p id="entitySummary" class="sons-entity-summary"></p>
+          <div class="sons-info-block">
+            <h3>상세 정보</h3>
+            <p id="entityDescription"></p>
+          </div>
+          <div class="sons-info-block">
+            <h3>특징 및 참고</h3>
+            <ul id="entityFacts"></ul>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    // 이미지 파일은 sons/character/ 폴더에 넣고, 아래 image 경로와 파일명을 맞춰 주세요.
+    const entityGroups = [
+      {
+        id: "characters",
+        title: "주요 인물",
+        items: [
+          {
+            id: "protagonist", name: "주인공", image: "sons/character/protagonist.jpg",
+            summary: "섬에서 실종 사건을 조사하고 생존을 이어가는 플레이어 캐릭터입니다.",
+            description: "플레이어가 직접 조작하는 생존자입니다. 섬을 탐험하고 자원을 모으며 장비와 거점을 마련해 사건의 진상을 추적합니다.",
+            facts: ["탐험과 생존 활동의 중심이 되는 인물", "장비 제작과 건축을 통해 생존 능력을 높일 수 있음"]
+          },
+          {
+            id: "kelvin", name: "켈빈", image: "sons/character/kevin.webp",
+            summary: "주인공과 함께 생존하는 동료입니다.",
+            description: "켈빈은 게임 초반부터 만날 수 있는 동료입니다. 플레이어의 지시에 따라 자원 수집이나 주변 정리 등 여러 작업을 도와줍니다.",
+            facts: ["간단한 명령을 내려 작업을 부탁할 수 있음", "전투와 탐험 중 안전을 살피는 것이 좋음"]
+          },
+          {
+            id: "virginia", name: "버지니아", image: "sons/character/virginia.webp",
+            summary: "섬에서 만나는 특별한 동료입니다.",
+            description: "버지니아는 처음에는 경계하는 모습을 보이지만, 플레이어와 관계를 쌓으면 동료가 될 수 있습니다. 전투와 생존 과정에서 도움을 줍니다.",
+            facts: ["처음 만났을 때 무리하게 접근하지 않는 것이 좋음", "신뢰를 쌓으면 동료로 함께할 수 있음"]
+          }
+        ]
+      },
+      {
+        id: "enemies",
+        title: "적 도감",
+        items: [
+          {id:"cannibal",name:"일반 식인종",image:"sons/character/enemy1.webp",summary:"섬 곳곳에서 마주치는 기본적인 식인종입니다.",description:"무리로 나타나거나 거점을 살피며 플레이어를 공격할 수 있습니다. 주변 지형과 적의 움직임을 확인하면서 대응하세요.",facts:["여러 유형의 식인종이 존재함","거점 방어와 주변 경계가 중요함"]},
+          {id:"muddy",name:"머디",image:"sons/character/enemy6.webp",summary:"몸에 진흙이 묻은 식인종 유형입니다.",description:"숲이나 지형을 이용해 움직이는 식인종 유형입니다. 주변을 잘 살피고 기습에 대비하세요.",facts:["주변 환경과 비슷한 색으로 눈에 잘 띄지 않을 수 있음","탐험 중 주변 소리와 움직임을 살피기"]},
+          {id:"heavy",name:"중형 식인종",image:"sons/character/enemy8.webp",summary:"덩치와 힘이 강한 식인종 유형입니다.",description:"일반적인 적보다 위협적인 근접 공격을 할 수 있으므로 거리를 확보하고 장비 상태를 확인하는 것이 좋습니다.",facts:["근접전에서 주의가 필요함","방어구와 회복 아이템을 준비하기"]},
+          {id:"golden-mask",name:"황금 가면 식인종",image:"sons/character/enemy7.webp",summary:"황금색 가면을 착용한 식인종입니다.",description:"가면을 쓴 식인종 유형입니다. 다른 식인종과 구분해 살피고 전투에 대비하세요.",facts:["가면으로 외형을 구분할 수 있음","적의 수와 주변 상황을 먼저 확인하기"]},
+          {id:"painted",name:"칠한 식인종",image:"sons/character/enemy4.webp",summary:"몸에 색칠을 한 식인종 유형입니다.",description:"몸에 칠한 무늬와 색으로 구분할 수 있는 식인종입니다.",facts:["외형의 색과 무늬로 식별 가능","무리로 마주칠 때 주변을 경계하기"]},
+          {id:"thrower",name:"투척형 식인종",image:"sons/character/enemy2.webp",summary:"멀리서 투척 공격을 하는 식인종입니다.",description:"거리를 두고 공격하는 유형이므로 엄폐물과 이동 경로를 활용해 대응하세요.",facts:["원거리 공격에 주의","한곳에 오래 머무르지 말고 위치를 조정하기"]},
+          {id:"female",name:"여성 식인종",image:"sons/character/enemy5.webp",summary:"여성형 식인종입니다.",description:"섬에서 만날 수 있는 식인종 유형 중 하나입니다. 외형과 행동을 살피며 다른 적과 구분하세요.",facts:["주변에 다른 적이 있는지 함께 확인하기","전투 전 퇴로를 확보하기"]},
+          
+          {id:"puffy",name:"퍼피",image:"sons/character/puffy.webp",summary:"동굴과 지하 공간에서 만날 수 있는 돌연변이입니다.",description:"어두운 공간에서 마주칠 수 있는 돌연변이입니다. 동굴 탐험 전 조명과 무기를 준비하세요.",facts:["동굴 탐험 시 주의가 필요함","좁은 통로에서는 거리를 조절하기"]},
+          {id:"blue-puffy",name:"블루 퍼피",image:"sons/character/blue-puffy.webp",summary:"푸른색 외형의 퍼피 유형입니다.",description:"퍼피와 구분되는 색상의 돌연변이입니다. 어두운 장소에서 모습을 확인하고 대응하세요.",facts:["외형의 색으로 구분","동굴에서는 주변을 먼저 확인하기"]},
+          {id:"fingers",name:"핑거스",image:"sons/character/fingers.webp",summary:"손가락처럼 벌어진 입 구조가 특징인 돌연변이입니다.",description:"독특한 입 모양과 움직임을 보이는 돌연변이입니다. 공격 범위를 파악하고 무리하게 접근하지 않는 것이 좋습니다.",facts:["근접 공격 범위에 주의","공격 동작을 확인한 뒤 빈틈을 노리기"]},
+          {id:"twins",name:"트윈스",image:"sons/character/twins.webp",summary:"두 개체가 결합된 듯한 형태의 돌연변이입니다.",description:"빠르게 움직이며 근접전을 위협하는 돌연변이입니다. 좁은 공간에서는 움직임을 제한받지 않도록 주의하세요.",facts:["빠른 움직임에 대비하기","주변 지형을 활용해 거리 확보하기"]},
+          {id:"babies",name:"베이비",image:"sons/character/babies.webp",summary:"작은 몸집으로 움직이는 돌연변이입니다.",description:"바닥이나 낮은 위치에서 움직이는 작은 돌연변이입니다. 전투 중 시야 아래쪽도 확인하세요.",facts:["작은 크기 때문에 놓치지 않도록 주의","여러 개체가 함께 나타날 수 있음"]},
+          {id:"legsy",name:"레그시",image:"sons/character/legsy.webp",summary:"긴 다리와 빠른 움직임이 특징인 돌연변이입니다.",description:"긴 다리를 이용해 이동하는 돌연변이입니다. 움직임을 관찰하고 공격 타이밍을 조절하세요.",facts:["빠른 이동에 주의","주변 공간을 활용해 대응하기"]},
+          {id:"holey",name:"홀리",image:"sons/character/holey.webp",summary:"구멍이 난 듯한 외형이 특징인 돌연변이입니다.",description:"특이한 외형을 가진 돌연변이입니다. 조우 장소와 행동을 확인하며 신중하게 대응하세요.",facts:["외형을 통해 다른 돌연변이와 구분","전투 전 장비와 회복 수단 점검"]},
+          {id:"sluggy",name:"슬러기",image:"sons/character/sluggy.webp",summary:"통로를 막거나 공간을 차지하는 거대한 돌연변이입니다.",description:"특정 지하 공간에서 진행을 방해하는 형태로 등장하는 돌연변이입니다. 주변 구조와 진행 경로를 살펴보세요.",facts:["공간을 막는 형태로 등장할 수 있음","주변 환경을 이용해 지나갈 방법 찾기"]},
+          {id:"caterpillar",name:"캐터필러",image:"sons/character/caterpillar.webp",summary:"몸을 굽히거나 구르듯 움직이는 특수 돌연변이입니다.",description:"독특한 이동 방식으로 움직이는 특수 돌연변이입니다. 움직임을 관찰하고 안전한 거리를 유지하세요.",facts:["일반적인 적과 다른 움직임","좁은 장소에서는 퇴로 확보가 중요"]},
+          {id:"armsy",name:"암시",image:"sons/character/armsy.webp",summary:"여러 팔을 가진 돌연변이입니다.",description:"팔을 휘두르는 공격이 위협적인 돌연변이입니다. 공격 범위를 파악하고 회피할 공간을 확보하세요.",facts:["넓은 근접 공격 범위에 주의","공격 후 빈틈을 노리는 방식으로 대응"]},
+          {id:"demon",name:"데몬",image:"sons/character/demon.webp",summary:"지하 깊은 곳에서 만날 수 있는 위험한 적입니다.",description:"특정 지하 구역에서 마주칠 수 있는 강력한 적입니다. 충분한 장비와 회복 아이템을 준비한 뒤 탐험하세요.",facts:["지하 탐험 후반부에 특히 주의","장비와 회복 아이템을 충분히 준비"]},
+          {id:"creepy-virginia",name:"크리피 버지니아",image:"sons/character/creepy-virginia.webp",summary:"버지니아와 이름이 비슷하지만 적대적인 돌연변이입니다.",description:"특수한 외형을 가진 적대적 돌연변이입니다. 일반 동료 버지니아와 혼동하지 않도록 구분하세요.",facts:["동료 버지니아와 다른 존재","조우 시 전투에 대비하기"]},
+          {id:"boss",name:"보스 몬스터",image:"sons/character/boss.webp",summary:"스토리 진행 중 마주치는 강력한 적입니다.",description:"특정 구역과 스토리 진행 과정에서 등장하는 강력한 적입니다. 전투 전에 무기와 방어구, 회복 아이템을 점검하세요.",facts:["스토리 진행과 연결된 전투","충분히 준비한 뒤 도전하기"]}
+        ]
+      },
+      {
+        id: "animals",
+        title: "동물 및 기타 생물",
+        items: [
+          {id:"deer",name:"사슴",image:"sons/character/deer.webp",summary:"숲과 초원에서 볼 수 있는 야생동물입니다.",description:"섬의 자연환경에서 만날 수 있는 동물입니다. 사냥을 통해 생존에 필요한 자원을 얻는 데 활용할 수 있습니다.",facts:["주변 환경을 살피며 이동","사냥과 식량 확보에 활용 가능"]},
+          {id:"rabbit",name:"토끼",image:"sons/character/rabbit.webp",summary:"작고 빠르게 움직이는 야생동물입니다.",description:"섬 곳곳에서 볼 수 있는 작은 동물입니다. 식량 확보를 위해 사냥할 수 있습니다.",facts:["움직임이 빨라 조준에 주의","덫 등을 활용할 수 있음"]},
+          {id:"squirrel",name:"다람쥐",image:"sons/character/squirrel.png",summary:"숲에서 볼 수 있는 작은 동물입니다.",description:"숲 주변에서 발견할 수 있는 작은 야생동물입니다.",facts:["작은 크기의 야생동물","주변 숲과 나무 근처를 살펴보기"]},
+          {id:"turtle",name:"거북이",image:"sons/character/turtle.webp",summary:"해안가에서 발견할 수 있는 동물입니다.",description:"해안 주변에서 만날 수 있는 동물입니다. 해변과 물가를 탐색할 때 찾아볼 수 있습니다.",facts:["해안과 물가 주변을 탐색","종류와 활용 정보는 실제 게임 내 확인 사항에 맞춰 보완 가능"]},
+          {id:"shark",name:"상어",image:"sons/character/shark.webp",summary:"바다에서 마주칠 수 있는 위험한 생물입니다.",description:"바다를 탐험할 때 주의해야 하는 해양 생물입니다. 물속이나 해안 주변을 살필 때 경계하세요.",facts:["바다 탐험 시 주의","물속에 오래 머무르기 전 주변 확인"]},
+          {id:"fish",name:"물고기",image:"sons/character/fish.webp",summary:"강과 호수 등에서 발견할 수 있는 수중 생물입니다.",description:"물가에서 얻을 수 있는 생물 자원입니다. 식량을 확보할 때 활용할 수 있습니다.",facts:["물가 주변에서 확인","식량 확보에 활용 가능"]},
+          {id:"birds",name:"새",image:"sons/character/birds.webp",summary:"섬의 하늘과 지형 주변에서 볼 수 있는 생물입니다.",description:"섬의 자연환경을 구성하는 생물입니다. 종류에 따라 깃털 등 자원을 얻을 수 있습니다.",facts:["주변 환경에서 관찰 가능","일부 자원 획득에 활용 가능"]},
+          {id:"other",name:"기타 생물",image:"sons/character/other-creatures.webp",summary:"위 목록에 포함되지 않은 생물과 자연 요소입니다.",description:"추가로 확인한 동물이나 생물이 있다면 이 항목에 정보를 보충할 수 있습니다.",facts:["새로운 생물 정보를 계속 추가할 수 있음","이미지와 설명은 아래 데이터 목록에 추가하면 됨"]}
+        ]
+      }
+    ];
+
+    const categoryRoot = document.getElementById("entityCategories");
+    const nameEl = document.getElementById("entityName");
+    const categoryEl = document.getElementById("entityCategory");
+    const imageEl = document.getElementById("entityImage");
+    const fallbackEl = document.getElementById("entityImageFallback");
+    const summaryEl = document.getElementById("entitySummary");
+    const descriptionEl = document.getElementById("entityDescription");
+    const factsEl = document.getElementById("entityFacts");
+
+    function selectEntity(group, item, button) {
+      document.querySelectorAll(".sons-entity-choice").forEach(el => el.classList.remove("is-selected"));
+      button.classList.add("is-selected");
+      nameEl.textContent = item.name;
+      categoryEl.textContent = group.title;
+      summaryEl.textContent = item.summary;
+      descriptionEl.textContent = item.description;
+      factsEl.replaceChildren();
+      item.facts.forEach(fact => {
+        const li = document.createElement("li");
+        li.textContent = fact;
+        factsEl.appendChild(li);
+      });
+
+      imageEl.hidden = false;
+      fallbackEl.hidden = true;
+      imageEl.alt = item.name + " 이미지";
+      imageEl.onerror = () => {
+        imageEl.hidden = true;
+        fallbackEl.hidden = false;
+      };
+      imageEl.src = item.image;
+    }
+
+    function renderCategories() {
+      entityGroups.forEach((group, index) => {
+        const section = document.createElement("section");
+        section.className = "sons-entity-group";
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "sons-entity-toggle";
+        toggle.setAttribute("aria-expanded", index === 0 ? "true" : "false");
+        toggle.innerHTML = `<span>${group.title}</span><span class="sons-toggle-icon" aria-hidden="true">＋</span>`;
+
+        const list = document.createElement("div");
+        list.className = "sons-entity-list";
+        list.hidden = index !== 0;
+
+        group.items.forEach((item, itemIndex) => {
+          const choice = document.createElement("button");
+          choice.type = "button";
+          choice.className = "sons-entity-choice";
+          choice.textContent = item.name;
+          choice.addEventListener("click", () => selectEntity(group, item, choice));
+          list.appendChild(choice);
+
+          if (index === 0 && itemIndex === 1) {
+            selectEntity(group, item, choice);
+          }
+        });
+
+        toggle.addEventListener("click", () => {
+          const willOpen = list.hidden;
+          document.querySelectorAll(".sons-entity-list").forEach(el => el.hidden = true);
+          document.querySelectorAll(".sons-entity-toggle").forEach(el => {
+            el.setAttribute("aria-expanded", "false");
+            el.querySelector(".sons-toggle-icon").textContent = "＋";
+          });
+          if (willOpen) {
+            list.hidden = false;
+            toggle.setAttribute("aria-expanded", "true");
+            toggle.querySelector(".sons-toggle-icon").textContent = "－";
+          }
+        });
+
+        section.append(toggle, list);
+        categoryRoot.appendChild(section);
+      });
+    }
+
+    renderCategories();
+  </script>
+</body>
+</html>

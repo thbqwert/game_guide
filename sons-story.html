@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스토리 | Sons of the Forest</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sons-style-addition.css">
+</head>
+<body>
+
+<header class="sub-header">
+  <button class="back-button" onclick="location.href='sons.html'">전페이지로</button>
+  <h1>Sons of the Forest - 스토리</h1>
+  <button class="home-button" onclick="location.href='index.html'">홈으로</button>
+</header>
+
+<nav class="sons-nav">
+  <a href="sons.html">메인</a>
+  <a href="sons-character.html">캐릭터·적</a>
+  <a href="sons-equipment.html">무기·갑옷·아이템</a>
+  <a href="sons-building.html">건축</a>
+  <a href="sons-system.html">게임 시스템</a>
+  <a href="sons-survival.html">생존</a>
+  <a href="sons-story.html" class="active">스토리</a>
+  <a href="sons-locations.html">동굴·장소</a>
+</nav>
+
+<main class="sons-story-page">
+
+  <!-- 메인 비주얼 -->
+  <section class="sons-story-hero">
+    <div class="sons-story-hero-content">
+      <span class="sons-story-eyebrow">THE TRUTH BENEATH THE ISLAND</span>
+      <h2>숲 아래 잠들어 있던 진실</h2>
+      <p>
+        실종된 가족을 찾기 위해 도착한 외딴섬.
+        그러나 그곳에는 인간의 상식을 벗어난 유물과
+        감춰진 연구시설, 그리고 설명할 수 없는 변이가 기다리고 있었다.
+      </p>
+      <a href="#story-intro" class="sons-story-hero-button">이야기 시작하기 ↓</a>
+    </div>
+  </section>
+
+  <!-- 목차 -->
+  <section class="sons-story-toc">
+    <h2>스토리 목차</h2>
+    <div class="sons-story-toc-grid">
+      <a href="#story-intro">01. 세계관</a>
+      <a href="#story-characters">02. 주요 인물</a>
+      <a href="#story-background">03. 사건 이전의 섬</a>
+      <a href="#story-beginning">04. 사건의 시작</a>
+      <a href="#story-progress">05. 주요 사건 진행</a>
+      <a href="#story-artifact">06. 고대 유물과 큐브</a>
+      <a href="#story-timeline">07. 사건 연대표</a>
+      <a href="#story-ending">08. 엔딩</a>
+    </div>
+  </section>
+
+  <!-- 세계관 -->
+  <section class="sons-story-section" id="story-intro">
+    <div class="sons-story-section-heading">
+      <span>01 / WORLD</span>
+      <h2>세계관과 배경</h2>
+    </div>
+
+    <div class="sons-story-feature">
+      <div>
+        <h3>평범한 섬이 아니었던 장소</h3>
+        <p>
+          게임의 무대는 퍼프코프(PuffCorp)가 관리하던 외딴섬이다.
+          섬에는 고급 리조트와 골프장, 주거 시설, 연구시설이
+          건설되어 있었으며 지하에는 거대한 벙커와 동굴이 연결되어 있다.
+        </p>
+        <p>
+          겉으로는 부유층을 위한 휴양지처럼 보이지만,
+          섬의 지하에서는 오래전부터 정체불명의 광물과
+          고대 유물에 관한 연구가 진행되고 있었다.
+        </p>
+      </div>
+      <div class="sons-story-keyword">
+        <span>주요 단서</span>
+        <strong>퍼프코프</strong>
+        <strong>사하라 테라퓨틱스</strong>
+        <strong>솔라파이트</strong>
+        <strong>고대 유물</strong>
+      </div>
+    </div>
+
+    <div class="sons-story-card-grid">
+      <article class="sons-story-card">
+        <span>01</span>
+        <h3>퍼프코프</h3>
+        <p>
+          에드워드 퍼프턴이 이끄는 기업.
+          섬을 확보하고 지하 시설과 각종 연구를 진행했다.
+        </p>
+      </article>
+      <article class="sons-story-card">
+        <span>02</span>
+        <h3>사하라 테라퓨틱스</h3>
+        <p>
+          퍼프코프와 섬 및 고대 유물을 둘러싸고
+          경쟁 관계에 있던 기업이다.
+        </p>
+      </article>
+      <article class="sons-story-card">
+        <span>03</span>
+        <h3>솔라파이트</h3>
+        <p>
+          섬에서 발견되는 특수한 광물.
+          고대 유물과 연구시설의 비밀을 이해하는 중요한 단서다.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 주요 인물 -->
+  <section class="sons-story-section" id="story-characters">
+    <div class="sons-story-section-heading">
+      <span>02 / CHARACTERS</span>
+      <h2>주요 인물</h2>
+    </div>
+
+    <div class="sons-story-character-grid">
+
+      <article class="sons-story-person">
+        <div class="sons-story-person-image">
+          <img src="sons/story/jack.webp" alt="잭 홀트" onerror="this.style.display='none'">
+        </div>
+        <div class="sons-story-person-info">
+          <span>PROTAGONIST</span>
+          <h3>잭 홀트</h3>
+          <p>
+            플레이어가 조작하는 주인공.
+            퍼프코프의 의뢰와 관련된 섬에 투입되어
+            실종된 퍼프턴 가족의 행방을 조사한다.
+            헬기 추락 이후 섬에서 생존하며 사건의 진실에 접근한다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-person">
+        <div class="sons-story-person-image">
+          <img src="sons/story/kelvin.webp" alt="켈빈" onerror="this.style.display='none'">
+        </div>
+        <div class="sons-story-person-info">
+          <span>COMPANION</span>
+          <h3>켈빈</h3>
+          <p>
+            주인공과 함께 헬기에 탑승했던 동료.
+            추락 사고로 심각한 부상을 입고 청력을 잃는다.
+            말을 할 수 없지만 메모를 통해 의사소통하며
+            플레이어의 생존을 돕는다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-person">
+        <div class="sons-story-person-image">
+          <img src="sons/story/virginia.webp" alt="버지니아 퍼프턴" onerror="this.style.display='none'">
+        </div>
+        <div class="sons-story-person-info">
+          <span>PUFFTON FAMILY</span>
+          <h3>버지니아 퍼프턴</h3>
+          <p>
+            에드워드와 바바라의 딸.
+            섬에서 발생한 변이 현상으로 신체가 변형되었다.
+            처음에는 주인공을 경계하지만 신뢰를 쌓으면
+            동료가 되어 함께 생존할 수 있다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-person">
+        <div class="sons-story-person-image">
+          <img src="sons/story/edward.webp" alt="에드워드 퍼프턴" onerror="this.style.display='none'">
+        </div>
+        <div class="sons-story-person-info">
+          <span>PUFFCORP CEO</span>
+          <h3>에드워드 퍼프턴</h3>
+          <p>
+            퍼프코프의 대표이자 섬의 소유주.
+            고대 유물과 섬의 비밀에 깊은 관심을 보였으며
+            사건이 발생하기 전부터 위험을 감지하고 있었다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-person">
+        <div class="sons-story-person-image">
+          <img src="sons/story/barbara.webp" alt="바바라 퍼프턴" onerror="this.style.display='none'">
+        </div>
+        <div class="sons-story-person-info">
+          <span>PUFFTON FAMILY</span>
+          <h3>바바라 퍼프턴</h3>
+          <p>
+            에드워드의 아내.
+            섬의 사건 당시 가족과 함께 있었으며
+            이후 지하 식당 벙커에서 변이된 모습으로 발견된다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-person">
+        <div class="sons-story-person-image">
+          <img src="sons/story/jianyu.webp" alt="젠위 장" onerror="this.style.display='none'">
+        </div>
+        <div class="sons-story-person-info">
+          <span>ANTAGONIST</span>
+          <h3>젠위 장</h3>
+          <p>
+            섬에서 활동하는 주요 인물.
+            주인공의 헬기 추락 직후 모습을 드러내며,
+            큐브와 섬의 비밀을 둘러싼 사건에서
+            핵심적인 적대자로 등장한다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-person">
+        <div class="sons-story-person-image">
+          <img src="sons/story/tim.webp" alt="팀 르블랑" onerror="this.style.display='none'">
+        </div>
+        <div class="sons-story-person-info">
+          <span>THE FOREST CHARACTER</span>
+          <h3>팀 르블랑</h3>
+          <p>
+            전작과 연결되는 인물.
+            섬의 고대 유물과 큐브를 조사하고 있으며
+            자신의 변이와 관련된 문제를 해결하려 한다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-person">
+        <div class="sons-story-person-image">
+          <img src="sons/story/eric.webp" alt="에릭 르블랑" onerror="this.style.display='none'">
+        </div>
+        <div class="sons-story-person-info">
+          <span>THE FOREST CHARACTER</span>
+          <h3>에릭 르블랑</h3>
+          <p>
+            전작의 주인공이자 팀의 아버지.
+            섬의 마지막 사건에서 다시 등장해
+            팀과 다른 생존자들을 돕는다.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 사건 이전 -->
+  <section class="sons-story-section" id="story-background">
+    <div class="sons-story-section-heading">
+      <span>03 / BEFORE THE INCIDENT</span>
+      <h2>사건 이전의 섬</h2>
+    </div>
+
+    <div class="sons-story-timeline">
+
+      <article class="sons-story-event">
+        <span class="sons-story-date">1979년</span>
+        <div>
+          <h3>고대 유물과 과거의 사고</h3>
+          <p>
+            과거 섬을 방문한 사람들이 정체불명의 유물을 발견하고
+            파손한 사건이 기록되어 있다.
+            이후 섬에서는 이상 현상과 변이와 관련된 흔적이 나타난다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-event">
+        <span class="sons-story-date">2025년</span>
+        <div>
+          <h3>퍼프코프의 섬 확보</h3>
+          <p>
+            퍼프코프는 사하라 테라퓨틱스와 경쟁한 끝에
+            섬을 확보한다. 섬의 자원과 고대 유물에 대한
+            관심이 본격적으로 드러난다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-event">
+        <span class="sons-story-date">2026년</span>
+        <div>
+          <h3>연구와 불길한 징후</h3>
+          <p>
+            직원들의 이메일과 문서에는 솔라파이트 조사,
+            동굴 탐사, 유물 연구, 실종자와 사망자에 대한
+            기록이 남아 있다. 섬 내부의 상황은 점점 악화된다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-event">
+        <span class="sons-story-date">2026년 8월</span>
+        <div>
+          <h3>큐브의 작동</h3>
+          <p>
+            큐브의 작동 시점과 관련된 경고가 있었지만
+            위험을 피하지 못한다.
+            섬의 사람들은 대규모 변이 현상에 휘말리고
+            퍼프턴 가족과 직원들의 연락이 끊긴다.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 사건 시작 -->
+  <section class="sons-story-section" id="story-beginning">
+    <div class="sons-story-section-heading">
+      <span>04 / THE BEGINNING</span>
+      <h2>사건의 시작</h2>
+    </div>
+
+    <div class="sons-story-narrative">
+      <h3>실종된 퍼프턴 가족을 찾아서</h3>
+      <p>
+        퍼프코프의 대표 에드워드 퍼프턴과 그의 가족이
+        섬에서 실종된다. 오랜 기간 연락이 끊기자
+        이들의 행방을 확인하기 위한 수색팀이 파견된다.
+      </p>
+      <p>
+        주인공 잭 홀트는 켈빈과 다른 대원들과 함께
+        헬기를 타고 섬으로 향한다. 하지만 섬 상공에서
+        공격을 받아 헬기가 추락하고, 대원들은 흩어진다.
+      </p>
+      <p>
+        추락 후 주인공은 젠위 장과 마주치고 공격을 받아
+        정신을 잃는다. 다시 깨어났을 때 주변은 이미
+        인간의 영역이라고 보기 어려운 위험한 장소로 변해 있다.
+      </p>
+      <div class="sons-story-quote">
+        <p>실종자를 찾기 위한 임무는 섬 전체에 숨겨진 진실을 찾는 여정으로 바뀐다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 주요 사건 -->
+  <section class="sons-story-section" id="story-progress">
+    <div class="sons-story-section-heading">
+      <span>05 / MAIN EVENTS</span>
+      <h2>주요 사건 진행</h2>
+    </div>
+
+    <div class="sons-story-chapter-list">
+
+      <article class="sons-story-chapter">
+        <span class="sons-story-chapter-number">CHAPTER 01</span>
+        <div>
+          <h3>추락한 수색팀</h3>
+          <p>
+            헬기 추락 이후 주인공은 켈빈과 함께 생존을 시작한다.
+            GPS를 이용해 실종된 대원과 퍼프턴 가족의 흔적을 추적한다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-chapter">
+        <span class="sons-story-chapter-number">CHAPTER 02</span>
+        <div>
+          <h3>변이된 섬의 주민들</h3>
+          <p>
+            섬에는 식인종과 돌연변이 생명체가 존재한다.
+            주인공은 동굴과 야영지, 시설을 탐색하며
+            섬에서 발생한 사건의 단서를 모은다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-chapter">
+        <span class="sons-story-chapter-number">CHAPTER 03</span>
+        <div>
+          <h3>식당 벙커의 비극</h3>
+          <p>
+            식당 벙커에서 주인공은 변이된 에드워드와 바바라를
+            마주한다. 이 장면을 통해 퍼프턴 가족이
+            사건에 휘말렸다는 사실이 드러난다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-chapter">
+        <span class="sons-story-chapter-number">CHAPTER 04</span>
+        <div>
+          <h3>팀 르블랑과의 만남</h3>
+          <p>
+            엔터테인먼트 벙커에서 주인공은 팀 르블랑을 만난다.
+            그는 변이된 팔을 가지고 있으며 주인공에게
+            위험을 경고하고 사라진다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-chapter">
+        <span class="sons-story-chapter-number">CHAPTER 05</span>
+        <div>
+          <h3>주거 벙커의 충돌</h3>
+          <p>
+            주거 벙커에서 팀과 에릭 르블랑이 함께 있는 모습을
+            발견한다. 젠위 장과 용병들이 나타나고,
+            슬러기와의 충돌 속에서 상황은 더욱 혼란스러워진다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-chapter">
+        <span class="sons-story-chapter-number">CHAPTER 06</span>
+        <div>
+          <h3>황금 문과 지옥 동굴</h3>
+          <p>
+            고대 갑옷을 이용해 황금 문을 통과한 주인공 일행은
+            지옥 동굴로 들어간다. 그곳에서 악마와 거대한 악마를
+            상대하며 큐브가 있는 장소로 향한다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-chapter">
+        <span class="sons-story-chapter-number">CHAPTER 07</span>
+        <div>
+          <h3>큐브의 작동</h3>
+          <p>
+            주인공과 팀, 켈빈, 버지니아는 큐브 안으로 들어간다.
+            젠위 장은 제시간에 들어오지 못하고,
+            큐브가 작동하면서 다른 차원으로 보이는 도시의 모습이 드러난다.
+          </p>
+        </div>
+      </article>
+
+      <article class="sons-story-chapter">
+        <span class="sons-story-chapter-number">CHAPTER 08</span>
+        <div>
+          <h3>마지막 전투</h3>
+          <p>
+            큐브 밖에 남겨진 젠위 장은 거대한 변이체로 변한다.
+            주인공은 섬을 탈출하기 위해 그와 맞서 싸운다.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 유물 -->
+  <section class="sons-story-section" id="story-artifact">
+    <div class="sons-story-section-heading">
+      <span>06 / ANCIENT MYSTERY</span>
+      <h2>고대 유물과 큐브의 비밀</h2>
+    </div>
+
+    <div class="sons-story-card-grid">
+
+      <article class="sons-story-card">
+        <span>ARTIFACT</span>
+        <h3>고대 유물</h3>
+        <p>
+          섬의 과거와 변이 현상에 연결된 정체불명의 물체.
+          여러 조각과 기록이 동굴 및 시설 곳곳에 남아 있다.
+        </p>
+      </article>
+
+      <article class="sons-story-card">
+        <span>SOLAFITE</span>
+        <h3>솔라파이트</h3>
+        <p>
+          섬에서 발견되는 특수 광물.
+          연구자들은 이를 조사했으며,
+          후일 치료 기술과 관련된 중요한 물질로 등장한다.
+        </p>
+      </article>
+
+      <article class="sons-story-card">
+        <span>THE CUBE</span>
+        <h3>큐브</h3>
+        <p>
+          일정한 주기로 작동하는 것으로 추정되는 고대 장치.
+          내부에 들어간 사람과 밖에 남은 사람에게
+          서로 다른 결과가 나타난다.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="sons-story-warning">
+      <strong>중요한 해석</strong>
+      <p>
+        큐브가 다른 차원과 관련되어 있다는 점은 게임 속 장면으로
+        암시된다. 다만 큐브의 제작자와 정확한 작동 원리,
+        솔라파이트와의 모든 관계가 명확하게 설명되는 것은 아니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 연대표 -->
+  <section class="sons-story-section" id="story-timeline">
+    <div class="sons-story-section-heading">
+      <span>07 / TIMELINE</span>
+      <h2>사건 연대표</h2>
+    </div>
+
+    <div class="sons-story-timeline">
+      <article class="sons-story-event">
+        <span class="sons-story-date">900년경</span>
+        <div>
+          <h3>과거의 큐브 작동 기록</h3>
+          <p>큐브가 과거에도 작동했다는 연구 기록이 존재한다.</p>
+        </div>
+      </article>
+
+      <article class="sons-story-event">
+        <span class="sons-story-date">1979년</span>
+        <div>
+          <h3>유물 발견과 사고</h3>
+          <p>섬을 방문한 사람들과 유물에 관한 기록이 남아 있다.</p>
+        </div>
+      </article>
+
+      <article class="sons-story-event">
+        <span class="sons-story-date">2025년</span>
+        <div>
+          <h3>퍼프코프의 섬 확보</h3>
+          <p>퍼프코프가 섬을 확보하고 관련 연구를 진행한다.</p>
+        </div>
+      </article>
+
+      <article class="sons-story-event">
+        <span class="sons-story-date">2026년 8월</span>
+        <div>
+          <h3>대규모 변이 사건</h3>
+          <p>큐브 작동과 함께 섬의 주민들이 변이 현상에 휘말린다.</p>
+        </div>
+      </article>
+
+      <article class="sons-story-event">
+        <span class="sons-story-date">2027년</span>
+        <div>
+          <h3>수색팀의 섬 도착</h3>
+          <p>주인공이 섬에 도착하면서 게임의 본편 사건이 시작된다.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 엔딩 -->
+  <section class="sons-story-section sons-story-ending" id="story-ending">
+    <div class="sons-story-section-heading">
+      <span>08 / ENDINGS</span>
+      <h2>엔딩과 결말</h2>
+    </div>
+
+    <div class="sons-story-spoiler">
+      <h3>주의: 아래 내용에는 게임의 결말이 포함되어 있습니다.</h3>
+      <p>엔딩을 보기 전이라면 이 구역을 건너뛰는 것을 추천합니다.</p>
+    </div>
+
+    <div class="sons-story-ending-grid">
+
+      <article class="sons-story-ending-card">
+        <span>ENDING A</span>
+        <h3>섬 탈출</h3>
+        <p>
+          주인공은 팀, 에릭, 켈빈, 버지니아와 함께
+          헬기를 타고 섬을 떠난다.
+          이후 켈빈의 회복 과정과 버지니아의 새로운 삶이
+          짧은 후일담으로 등장한다.
+        </p>
+        <strong>업적: Fought Demons</strong>
+      </article>
+
+      <article class="sons-story-ending-card">
+        <span>ENDING B</span>
+        <h3>섬에 남기</h3>
+        <p>
+          탈출을 포기하고 섬에 남는 선택이다.
+          주인공은 동료들과 함께 섬에 머물며
+          추가 유물과 새로운 위협을 마주하게 된다.
+        </p>
+        <strong>업적: Fight Demons</strong>
+      </article>
+
+    </div>
+
+    <div class="sons-story-warning">
+      <strong>동료 생존 관련 업적</strong>
+      <p>
+        켈빈과 버지니아를 생존시킨 상태로 스토리를 마치면
+        별도의 업적을 획득할 수 있다.
+      </p>
+      <strong>Keep Your Friends Close</strong>
+    </div>
+  </section>
+
+  <footer class="sons-story-footer">
+    <p>SONS OF THE FOREST · STORY ARCHIVE</p>
+    <a href="sons.html">메인 페이지로 돌아가기 ↑</a>
+  </footer>
+
+</main>
+</body>
+</html>

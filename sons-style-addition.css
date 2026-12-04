@@ -1,0 +1,2452 @@
+/* Sons of the Forest 캐릭터·적·생물 도감 추가 스타일 */
+/* 이 파일은 기존 style.css와 함께 연결해서 사용합니다. */
+
+
+/* =====================================
+   Sons of the Forest 메인 페이지 스타일
+===================================== */
+
+/* 상단 게임 메뉴 */
+/* 하위 페이지 헤더 */
+.sub-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background-color: #222;
+    color: white;
+}
+
+.sub-header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.sub-header button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #444;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.sub-header button:hover {
+    background-color: #666;
+}
+
+.sons-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px 15px;
+  background: #30332f;
+  box-shadow: 0 3px 10px rgba(0,0,0,.15);
+}
+
+.sons-nav a {
+  padding: 9px 15px;
+  border-radius: 7px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.sons-nav a:hover {
+  background: #68745f;
+}
+
+/* 메인 콘텐츠 */
+.sons-content {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* 메인 상단 이미지 */
+.sons-hero {
+  min-height: 340px;
+  padding: 45px 30px;
+  margin-bottom: 28px;
+  border-radius: 15px;
+  box-sizing: border-box;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.sons-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.48);
+}
+
+.sons-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.sons-hero h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin-bottom: 12px;
+}
+
+.sons-hero p {
+  max-width: 750px;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+/* 메인 페이지 이미지 */
+.main-hero {
+  background-image: url("sons/main.webp");
+}
+
+/* 각 내용 상자 */
+.sons-section {
+  margin-bottom: 25px;
+  padding: 25px;
+  border-radius: 13px;
+  background: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.sons-section h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e8e8e8;
+  color: #292d27;
+  font-size: 22px;
+}
+
+.sons-section p {
+  margin-bottom: 0;
+  color: #444;
+  line-height: 1.9;
+}
+
+/* 가이드 카드 배열 */
+.sons-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+/* 개별 가이드 카드 */
+.sons-card {
+  display: block;
+  padding: 22px;
+  border: 1px solid #e4e7e1;
+  border-radius: 11px;
+  background: #f8f9f7;
+  color: #222;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.sons-card:hover {
+  transform: translateY(-5px);
+  border-color: #8a987f;
+  background: #f0f3ed;
+  box-shadow: 0 6px 15px rgba(0,0,0,.09);
+}
+
+.sons-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #30392d;
+  font-size: 18px;
+}
+
+.sons-card p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =====================================
+   Sons of the Forest 무기·갑옷·아이템 도감
+===================================== */
+
+.sons-equipment-intro {
+  min-height: 330px;
+  padding: 45px 25px;
+  margin-bottom: 30px;
+  border-radius: 16px;
+  background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.55)),
+    url("sons/equipment/main.jpg") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+.sons-equipment-page .sons-entity-intro {
+  background: linear-gradient(135deg, #343a32, #66745d);
+}
+
+.sons-equipment-page .sons-entity-layout {
+  grid-template-columns: minmax(240px, 330px) minmax(0, 1fr);
+}
+
+.sons-equipment-page .sons-entity-toggle[aria-expanded="true"] {
+  background: #e5ebe1;
+  border-color: #8c9a82;
+}
+
+.sons-equipment-page .sons-entity-choice.is-selected {
+  background: #e8eee4;
+  border-color: #73846a;
+}
+
+.sons-equipment-page .sons-detail-mark {
+  background: #edf1e9;
+  color: #53634c;
+}
+
+@media (max-width: 760px) {
+  .sons-equipment-page .sons-entity-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================
+   Sons of the Forest 동굴 및 장소 도감
+===================================== */
+
+.sons-location-intro {
+  min-height: 330px;
+  padding: 45px 25px;
+  margin-bottom: 30px;
+  border-radius: 16px;
+  background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.55)),
+    url("sons/locations/main.webp") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+.sons-location-page {
+  max-width: 1100px;
+  margin: 25px auto;
+}
+
+
+.sons-location-intro h2 {
+  margin-top: 0;
+  font-size: 28px;
+}
+
+.sons-location-intro p {
+  line-height: 1.8;
+}
+
+.sons-location-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.sons-location-sidebar,
+.sons-location-main {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.07);
+}
+
+.sons-location-sidebar h2 {
+  margin-top: 0;
+}
+
+.sons-location-sidebar > p {
+  color: #777;
+  font-size: 13px;
+}
+
+.sons-location-group {
+  margin-top: 12px;
+}
+
+.sons-location-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f5f5f5;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  color: #333;
+}
+
+.sons-location-toggle:hover,
+.sons-location-toggle[aria-expanded="true"] {
+  background: #e5ebe1;
+  border-color: #8c9a82;
+}
+
+.sons-location-list {
+  padding: 8px 0 5px 10px;
+}
+
+.sons-location-list[hidden] {
+  display: none;
+}
+
+.sons-location-choice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  margin: 5px 0;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 7px;
+  cursor: pointer;
+  color: #333;
+}
+
+.sons-location-choice:hover,
+.sons-location-choice.is-selected {
+  background: #e8eee4;
+  border-color: #73846a;
+}
+
+.sons-location-list-empty {
+  color: #999;
+  font-size: 13px;
+  padding: 8px;
+}
+
+.sons-location-empty {
+  text-align: center;
+  padding: 75px 15px;
+  color: #777;
+}
+
+.sons-location-empty h2 {
+  color: #333;
+}
+
+.sons-location-heading {
+  margin-bottom: 22px;
+}
+
+.sons-location-heading > span {
+  color: #73846a;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.sons-location-heading h2 {
+  font-size: 26px;
+  margin: 8px 0;
+  color: #292929;
+}
+
+.sons-location-heading p {
+  color: #666;
+  line-height: 1.7;
+}
+
+.sons-location-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.sons-location-photos figure {
+  margin: 0;
+  background: #f3f3f3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sons-location-photos img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  background: #e8e8e8;
+}
+
+.sons-location-photos img.is-missing {
+  object-fit: contain;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.sons-location-photos figcaption {
+  padding: 11px;
+  text-align: center;
+  font-size: 13px;
+  color: #555;
+}
+
+.sons-location-info {
+  background: #fafafa;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-top: 14px;
+  line-height: 1.8;
+}
+
+.sons-location-info h3 {
+  margin: 0 0 10px;
+  color: #53634c;
+  font-size: 17px;
+}
+
+.sons-location-info p,
+.sons-location-info ul,
+.sons-location-info ol {
+  margin-bottom: 0;
+  padding-left: 22px;
+}
+
+.sons-location-info p {
+  padding-left: 0;
+}
+
+.sons-location-info li {
+  margin: 5px 0;
+}
+
+.sons-location-toc {
+  position: fixed;
+  top: 85px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.sons-location-toc > button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #292929;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#locationTocMenu {
+  display: none;
+  position: absolute;
+  top: 45px;
+  right: 0;
+  min-width: 180px;
+  background: white;
+  border-radius: 9px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.2);
+  overflow: hidden;
+}
+
+#locationTocMenu.show {
+  display: block;
+}
+
+#locationTocMenu a {
+  display: block;
+  padding: 12px 15px;
+  color: #333;
+  text-decoration: none;
+  border-bottom: 1px solid #eee;
+}
+
+#locationTocMenu a:hover {
+  background: #eee;
+}
+
+@media (max-width: 760px) {
+  .sons-location-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sons-location-photos {
+    grid-template-columns: 1fr;
+  }
+
+  .sons-location-photos img {
+    height: 220px;
+  }
+
+  .sons-location-toc {
+    top: 75px;
+    right: 10px;
+  }
+}
+
+/* =====================================
+   장소 페이지 카테고리 버튼
+===================================== */
+
+.sons-location-category {
+    margin-bottom: 12px;
+}
+
+.sons-location-category-toggle {
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid #cbd2c5;
+    border-radius: 10px;
+    background: #e8ece4;
+    color: #30392e;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.sons-location-category-toggle:hover {
+    background: #dce4d6;
+    border-color: #899982;
+}
+
+.sons-location-category-toggle:active {
+    transform: scale(0.99);
+}
+
+.sons-location-category-toggle[aria-expanded="true"] {
+    background: #596b50;
+    border-color: #596b50;
+    color: #ffffff;
+}
+
+/* =====================================
+   장소 목록 버튼
+===================================== */
+
+.sons-location-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 8px 4px;
+}
+
+.sons-location-list[hidden] {
+    display: none;
+}
+
+.sons-location-item {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e0e4dc;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #424a3e;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sons-location-item:hover {
+    background: #f0f3ed;
+    border-color: #9aa990;
+    padding-left: 20px;
+}
+
+.sons-location-item.is-selected {
+    background: #e1e9dc;
+    border-color: #718467;
+    color: #35442f;
+    font-weight: 700;
+}
+
+/* 키보드 접근성 */
+.sons-location-category-toggle:focus-visible,
+.sons-location-item:focus-visible {
+    outline: 3px solid #91a784;
+    outline-offset: 3px;
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+    .sons-location-category-toggle {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .sons-location-item {
+        padding: 13px;
+        font-size: 14px;
+    }
+}
+
+/* =====================================
+   SONS STORY PAGE
+===================================== */
+
+.sons-story-page {
+    width: min(1150px, 94%);
+    margin: 25px auto 60px;
+    color: #e8e9e3;
+}
+
+/* 메인 배너 */
+.sons-story-hero {
+    min-height: 390px;
+    padding: 55px 35px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    background:
+        linear-gradient(90deg, rgba(9,16,12,.94), rgba(9,16,12,.45)),
+        url("sons/story/story-main.webp") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid #465447;
+}
+
+.sons-story-hero-content {
+    max-width: 650px;
+}
+
+.sons-story-eyebrow {
+    color: #b0c19d;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 800;
+}
+
+.sons-story-hero h2 {
+    margin: 18px 0;
+    color: #ffffff;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.3;
+}
+
+.sons-story-hero p {
+    color: #d2d8ce;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.sons-story-hero-button {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 13px 22px;
+    border-radius: 7px;
+    background: #788b69;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.sons-story-hero-button:hover {
+    background: #91a47f;
+    transform: translateY(-2px);
+}
+
+/* 목차 */
+.sons-story-toc {
+    margin: 25px 0 45px;
+    padding: 25px;
+    background: #202820;
+    border: 1px solid #465447;
+    border-radius: 14px;
+}
+
+.sons-story-toc h2 {
+    margin: 0 0 18px;
+    color: #dce6d2;
+    font-size: 20px;
+}
+
+.sons-story-toc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.sons-story-toc-grid a {
+    padding: 13px 10px;
+    border-radius: 7px;
+    background: #303b30;
+    color: #dce4d6;
+    text-decoration: none;
+    font-size: 13px;
+    text-align: center;
+    transition: .2s;
+}
+
+.sons-story-toc-grid a:hover {
+    background: #687c5c;
+    color: white;
+}
+
+/* 공통 섹션 */
+.sons-story-section {
+    margin: 50px 0;
+    scroll-margin-top: 25px;
+}
+
+.sons-story-section-heading {
+    margin-bottom: 24px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #485449;
+}
+
+.sons-story-section-heading span {
+    color: #9caf8c;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.sons-story-section-heading h2 {
+    margin: 8px 0 0;
+    color: #f1f2ed;
+    font-size: 27px;
+}
+
+/* 세계관 소개 */
+.sons-story-feature {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    padding: 28px;
+    border-radius: 13px;
+    background: #242e25;
+    border: 1px solid #485549;
+}
+
+.sons-story-feature h3 {
+    color: #dce8d2;
+    font-size: 21px;
+}
+
+.sons-story-feature p,
+.sons-story-narrative p {
+    color: #c3cbc0;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.sons-story-keyword {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    padding: 20px;
+    border-radius: 10px;
+    background: #303b30;
+}
+
+.sons-story-keyword span {
+    color: #a8b99a;
+    font-size: 12px;
+}
+
+.sons-story-keyword strong {
+    color: #edf1e8;
+    font-size: 14px;
+}
+
+/* 정보 카드 */
+.sons-story-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.sons-story-card {
+    padding: 23px;
+    border-radius: 12px;
+    background: #252f26;
+    border: 1px solid #465447;
+    transition: .2s;
+}
+
+.sons-story-card:hover {
+    transform: translateY(-4px);
+    border-color: #879c77;
+}
+
+.sons-story-card > span {
+    color: #a7ba95;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.sons-story-card h3 {
+    color: #e6ebdf;
+    margin: 13px 0;
+    font-size: 18px;
+}
+
+.sons-story-card p {
+    color: #bdc7b9;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* 인물 카드 */
+.sons-story-character-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.sons-story-person {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    min-height: 185px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #252f26;
+    border: 1px solid #465447;
+}
+
+.sons-story-person-image {
+    min-height: 185px;
+    background: #182019;
+    overflow: hidden;
+}
+
+.sons-story-person-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 185px;
+    object-fit: cover;
+}
+
+.sons-story-person-info {
+    padding: 18px;
+}
+
+.sons-story-person-info span {
+    color: #9caf8c;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.sons-story-person-info h3 {
+    color: #f0f2eb;
+    margin: 8px 0;
+    font-size: 19px;
+}
+
+.sons-story-person-info p {
+    color: #c0c9bc;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* 사건 연대표 */
+.sons-story-timeline {
+    position: relative;
+    padding-left: 25px;
+    border-left: 2px solid #65785a;
+}
+
+.sons-story-event {
+    position: relative;
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #252f26;
+    border: 1px solid #465447;
+}
+
+.sons-story-event::before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 25px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #a2b68f;
+    border: 3px solid #202820;
+}
+
+.sons-story-date {
+    color: #b4c7a2;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.sons-story-event h3 {
+    margin: 0 0 8px;
+    color: #e7ecdf;
+    font-size: 17px;
+}
+
+.sons-story-event p {
+    margin: 0;
+    color: #bdc7b9;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 이야기 본문 */
+.sons-story-narrative {
+    padding: 30px;
+    border-radius: 12px;
+    background: #252f26;
+    border: 1px solid #465447;
+}
+
+.sons-story-narrative h3 {
+    color: #e8eddf;
+    font-size: 21px;
+}
+
+.sons-story-quote {
+    margin-top: 25px;
+    padding: 18px 22px;
+    border-left: 4px solid #91a780;
+    background: #303b30;
+}
+
+.sons-story-quote p {
+    margin: 0;
+    color: #dce7d4;
+    font-weight: 700;
+}
+
+/* 사건 챕터 */
+.sons-story-chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sons-story-chapter {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    padding: 22px;
+    border-radius: 11px;
+    background: #252f26;
+    border: 1px solid #465447;
+}
+
+.sons-story-chapter-number {
+    flex-shrink: 0;
+    color: #a8bb97;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.sons-story-chapter h3 {
+    margin: 0 0 8px;
+    color: #e8eddf;
+    font-size: 17px;
+}
+
+.sons-story-chapter p {
+    margin: 0;
+    color: #bdc7b9;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 주의 및 해석 */
+.sons-story-warning {
+    margin-top: 20px;
+    padding: 22px;
+    border-radius: 10px;
+    background: #38372a;
+    border: 1px solid #82764d;
+}
+
+.sons-story-warning strong {
+    color: #e5d6a5;
+}
+
+.sons-story-warning p {
+    color: #d2cbb4;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 엔딩 */
+.sons-story-spoiler {
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #44302b;
+    border: 1px solid #89614e;
+    border-radius: 10px;
+}
+
+.sons-story-spoiler h3 {
+    color: #f0c5a9;
+    margin: 0 0 8px;
+}
+
+.sons-story-spoiler p {
+    color: #d7b9a8;
+    font-size: 13px;
+    margin: 0;
+}
+
+.sons-story-ending-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.sons-story-ending-card {
+    padding: 25px;
+    border-radius: 12px;
+    background: #252f26;
+    border: 1px solid #65785a;
+}
+
+.sons-story-ending-card span {
+    color: #a9bd96;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.sons-story-ending-card h3 {
+    color: #edf0e8;
+    font-size: 21px;
+}
+
+.sons-story-ending-card p {
+    color: #c2cbbf;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.sons-story-ending-card strong {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    background: #3b4b36;
+    color: #dce8d3;
+    font-size: 12px;
+}
+
+/* 하단 */
+.sons-story-footer {
+    margin-top: 60px;
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid #485449;
+}
+
+.sons-story-footer p {
+    color: #9caf8c;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.sons-story-footer a {
+    color: #dce6d2;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* 모바일 */
+@media (max-width: 800px) {
+    .sons-story-toc-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sons-story-feature {
+        grid-template-columns: 1fr;
+    }
+
+    .sons-story-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sons-story-character-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .sons-story-hero {
+        min-height: 330px;
+        padding: 30px 22px;
+    }
+
+    .sons-story-section-heading h2 {
+        font-size: 23px;
+    }
+
+    .sons-story-person {
+        grid-template-columns: 110px 1fr;
+    }
+
+    .sons-story-person-info {
+        padding: 13px;
+    }
+
+    .sons-story-person-info h3 {
+        font-size: 16px;
+    }
+
+    .sons-story-person-info p {
+        font-size: 12px;
+    }
+
+    .sons-story-event {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .sons-story-ending-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sons-story-chapter {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+
+/* =====================================
+   SONS GAME SYSTEM & SURVIVAL
+===================================== */
+
+.sons-guide-page {
+    width: min(1150px, 94%);
+    margin: 25px auto 60px;
+    color: #e9ede5;
+}
+
+.sons-guide-hero {
+    min-height: 340px;
+    padding: 45px;
+    border-radius: 17px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid #465447;
+    position: relative;
+    overflow: hidden;
+}
+
+.sons-guide-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10,17,12,.94), rgba(10,17,12,.3));
+}
+
+.sons-guide-hero > div {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.system-hero {
+    background-image: url("sons/system/main.webp");
+}
+
+.survival-hero {
+    background-image: url("sons/survival/main.webp");
+}
+
+.sons-guide-hero span {
+    color: #b2c49f;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.sons-guide-hero h2 {
+    color: #fff;
+    font-size: clamp(28px, 5vw, 43px);
+    margin: 17px 0;
+}
+
+.sons-guide-hero p {
+    color: #d4dcd0;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+/* 목차 */
+.sons-guide-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 20px;
+    margin: 22px 0 45px;
+    background: #202a21;
+    border: 1px solid #485649;
+    border-radius: 12px;
+}
+
+.sons-guide-toc a {
+    padding: 11px 15px;
+    border-radius: 7px;
+    background: #344034;
+    color: #e0e8da;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.sons-guide-toc a:hover {
+    background: #728568;
+    color: white;
+}
+
+/* 섹션 */
+.sons-guide-section {
+    margin: 48px 0;
+    scroll-margin-top: 25px;
+}
+
+.sons-guide-label {
+    color: #a8bc98;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.sons-guide-section > h2 {
+    color: #f0f2eb;
+    font-size: 27px;
+    margin: 9px 0 17px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #485649;
+}
+
+.sons-guide-intro {
+    color: #c5cec0;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* 카드 */
+.sons-guide-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.sons-guide-card {
+    padding: 22px;
+    border-radius: 11px;
+    background: #252f26;
+    border: 1px solid #465447;
+    transition: .2s;
+}
+
+.sons-guide-card:hover {
+    transform: translateY(-3px);
+    border-color: #879b77;
+}
+
+.sons-guide-card > span {
+    color: #a8bc98;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.sons-guide-card h3 {
+    color: #e8eee1;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.sons-guide-card p,
+.sons-guide-card li {
+    color: #c0cabc;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.sons-guide-card ul {
+    padding-left: 19px;
+}
+
+.sons-guide-card strong {
+    display: block;
+    margin-top: 13px;
+    color: #b7c9a8;
+    font-size: 12px;
+}
+
+/* 단계별 가이드 */
+.sons-guide-step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sons-guide-step-list article {
+    padding: 20px 23px;
+    background: #252f26;
+    border: 1px solid #465447;
+    border-radius: 10px;
+}
+
+.sons-guide-step-list article b {
+    color: #a9bd98;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.sons-guide-step-list h3 {
+    margin: 8px 0;
+    color: #e7eddf;
+    font-size: 17px;
+}
+
+.sons-guide-step-list p {
+    margin: 0;
+    color: #c1cabc;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 설명 박스 */
+.sons-guide-feature {
+    padding: 25px;
+    background: #29352a;
+    border: 1px solid #607257;
+    border-radius: 12px;
+}
+
+.sons-guide-feature h3 {
+    color: #e6eddf;
+    margin-top: 0;
+}
+
+.sons-guide-feature li {
+    color: #c8d1c2;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.sons-guide-note {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #39382b;
+    border: 1px solid #80764e;
+}
+
+.sons-guide-note strong {
+    color: #e7d7a5;
+}
+
+.sons-guide-note p,
+.sons-guide-note li {
+    color: #d4cdb5;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.sons-guide-note-text {
+    color: #aebca6;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* 표 */
+.sons-guide-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #465447;
+}
+
+.sons-guide-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    background: #252f26;
+}
+
+.sons-guide-table th {
+    background: #3b4b39;
+    color: #edf1e8;
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.sons-guide-table td {
+    padding: 13px 15px;
+    border-top: 1px solid #465447;
+    color: #c8d0c3;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.sons-guide-table tr:hover td {
+    background: #303c30;
+}
+
+/* 계절 */
+.sons-guide-season-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.sons-guide-season {
+    padding: 22px;
+    border-radius: 11px;
+    background: #293b30;
+    border: 1px solid #526c53;
+}
+
+.sons-guide-season.winter {
+    background: #26343b;
+    border-color: #647e8c;
+}
+
+.sons-guide-season span {
+    color: #b4c9a4;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.sons-guide-season.winter span {
+    color: #b4d0e0;
+}
+
+.sons-guide-season h3 {
+    color: #edf2e9;
+    margin: 12px 0;
+}
+
+.sons-guide-season p {
+    color: #c3cec1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 내부 링크 */
+.sons-guide-more {
+    margin-top: 20px;
+    color: #bdc9b5;
+    font-size: 13px;
+}
+
+.sons-guide-more a {
+    color: #b5ce9f;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.sons-guide-more a:hover {
+    text-decoration: underline;
+}
+
+/* 하단 */
+.sons-guide-footer {
+    margin-top: 60px;
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid #485649;
+    color: #a8bc98;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.sons-guide-footer a {
+    color: #dce6d2;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+/* 모바일 */
+@media (max-width: 800px) {
+    .sons-guide-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sons-guide-season-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .sons-guide-hero {
+        min-height: 300px;
+        padding: 25px;
+    }
+
+    .sons-guide-section > h2 {
+        font-size: 23px;
+    }
+
+    .sons-guide-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sons-guide-toc {
+        padding: 13px;
+    }
+
+    .sons-guide-toc a {
+        flex: 1 1 40%;
+        text-align: center;
+    }
+
+    .sons-guide-season-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =====================================
+   SONS BUILDING PAGE
+===================================== */
+
+.sons-building-page {
+    width: min(1150px, 94%);
+    margin: 25px auto 60px;
+    color: #e9ede5;
+}
+
+/* 메인 배너 */
+.sons-building-hero {
+    min-height: 360px;
+    padding: 45px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    border-radius: 17px;
+    border: 1px solid #465447;
+    background:
+        linear-gradient(90deg, rgba(10,17,12,.94), rgba(10,17,12,.35)),
+        url("sons/building/main.jpg") center/cover no-repeat;
+}
+
+.sons-building-hero-content {
+    max-width: 650px;
+}
+
+.sons-building-hero-content > span {
+    color: #b4c69f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.sons-building-hero h2 {
+    color: white;
+    font-size: clamp(28px, 5vw, 43px);
+    margin: 17px 0;
+}
+
+.sons-building-hero p {
+    color: #d3dbce;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.sons-building-hero-button {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 20px;
+    border-radius: 7px;
+    background: #788b69;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.sons-building-hero-button:hover {
+    background: #92a780;
+    transform: translateY(-2px);
+}
+
+/* 목차 */
+.sons-building-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 22px 0 45px;
+    padding: 20px;
+    background: #202a21;
+    border: 1px solid #485649;
+    border-radius: 12px;
+}
+
+.sons-building-toc a {
+    padding: 11px 15px;
+    border-radius: 7px;
+    background: #344034;
+    color: #e0e8da;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.sons-building-toc a:hover {
+    background: #728568;
+    color: white;
+}
+
+/* 공통 섹션 */
+.sons-building-section {
+    margin: 48px 0;
+    scroll-margin-top: 25px;
+}
+
+.sons-building-label {
+    color: #a8bc98;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.sons-building-section > h2 {
+    margin: 9px 0 17px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #485649;
+    color: #f0f2eb;
+    font-size: 27px;
+}
+
+.sons-building-intro {
+    margin-bottom: 22px;
+    color: #c5cec0;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* 카드 */
+.sons-building-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.sons-building-card {
+    padding: 22px;
+    border-radius: 11px;
+    background: #252f26;
+    border: 1px solid #465447;
+    transition: .2s;
+}
+
+.sons-building-card:hover {
+    transform: translateY(-3px);
+    border-color: #879b77;
+}
+
+.sons-building-card > span {
+    color: #a8bc98;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.sons-building-card h3 {
+    margin: 10px 0;
+    color: #e8eee1;
+    font-size: 18px;
+}
+
+.sons-building-card p,
+.sons-building-card li {
+    color: #c0cabc;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.sons-building-card ul {
+    padding-left: 18px;
+}
+
+/* 재료 카드 */
+.sons-building-material-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.sons-building-material {
+    padding: 23px;
+    background: #252f26;
+    border: 1px solid #465447;
+    border-radius: 11px;
+}
+
+.sons-building-material-icon {
+    margin-bottom: 12px;
+    font-size: 30px;
+}
+
+.sons-building-material h3 {
+    color: #e8eee1;
+    margin: 8px 0;
+    font-size: 18px;
+}
+
+.sons-building-material p {
+    color: #c0cabc;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.sons-building-material small {
+    display: block;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #465447;
+    color: #a9bd98;
+    font-size: 11px;
+}
+
+/* 단계별 안내 */
+.sons-building-step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sons-building-step-list article {
+    padding: 20px 23px;
+    background: #252f26;
+    border: 1px solid #465447;
+    border-radius: 10px;
+}
+
+.sons-building-step-list article b {
+    color: #a9bd98;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.sons-building-step-list h3 {
+    margin: 8px 0;
+    color: #e7eddf;
+    font-size: 17px;
+}
+
+.sons-building-step-list p {
+    margin: 0;
+    color: #c1cabc;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 구조물 */
+.sons-building-structure-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.sons-building-structure {
+    padding: 25px;
+    border-radius: 12px;
+    background: #252f26;
+    border: 1px solid #465447;
+}
+
+.sons-building-structure > span {
+    color: #a9bd98;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.sons-building-structure h3 {
+    margin: 12px 0;
+    color: #e8eee1;
+    font-size: 20px;
+}
+
+.sons-building-structure p,
+.sons-building-structure li {
+    color: #c0cabc;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.sons-building-structure ul {
+    padding-left: 19px;
+}
+
+/* 팁 */
+.sons-building-tip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sons-building-tip-list article {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px;
+    border-radius: 10px;
+    background: #252f26;
+    border: 1px solid #465447;
+}
+
+.sons-building-tip-list article > b {
+    flex-shrink: 0;
+    color: #a9bd98;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.sons-building-tip-list h3 {
+    margin: 0 0 8px;
+    color: #e7eddf;
+    font-size: 16px;
+}
+
+.sons-building-tip-list p {
+    margin: 0;
+    color: #c0cabc;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 주의 박스 */
+.sons-building-note {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #39382b;
+    border: 1px solid #80764e;
+}
+
+.sons-building-note strong {
+    color: #e7d7a5;
+}
+
+.sons-building-note p {
+    color: #d4cdb5;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* 하단 */
+.sons-building-footer {
+    margin-top: 60px;
+    padding: 25px;
+    border-top: 1px solid #485649;
+    text-align: center;
+    color: #a8bc98;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.sons-building-footer a {
+    color: #dce6d2;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+/* 모바일 */
+@media (max-width: 800px) {
+    .sons-building-card-grid,
+    .sons-building-material-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .sons-building-hero {
+        min-height: 300px;
+        padding: 25px;
+    }
+
+    .sons-building-section > h2 {
+        font-size: 23px;
+    }
+
+    .sons-building-card-grid,
+    .sons-building-material-grid,
+    .sons-building-structure-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sons-building-toc {
+        padding: 13px;
+    }
+
+    .sons-building-toc a {
+        flex: 1 1 40%;
+        text-align: center;
+    }
+
+    .sons-building-tip-list article {
+        flex-direction: column;
+        gap: 9px;
+    }
+}
+/* 자유 건축 결과물 사진 카드 */
+.building-result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.building-result-card {
+    overflow: hidden;
+    background: #202d23;
+    border: 1px solid #465448;
+    border-radius: 12px;
+    color: #fff;
+}
+
+.building-result-card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.building-result-card h3 {
+    margin: 18px 20px 10px;
+    font-size: 18px;
+}
+
+.building-result-card p {
+    margin: 0 20px 20px;
+    color: #c5cec5;
+    line-height: 1.8;
+}
+
+@media (max-width: 760px) {
+    .building-result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .building-result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   건축 페이지 사진 카드 정리
+===================================== */
+
+.building-result-card {
+    padding: 0;
+    min-width: 0;
+    transition: transform .2s, border-color .2s;
+}
+
+.building-result-card:hover {
+    transform: translateY(-4px);
+    border-color: #879b77;
+}
+
+.building-result-card img {
+    width: 100%;
+    height: 200px;
+    display: block;
+    object-fit: cover;
+    background: #182019;
+}
+
+.building-result-card h3 {
+    margin: 17px 18px 9px;
+    color: #e8eee1;
+    font-size: 18px;
+}
+
+.building-result-card p {
+    margin: 0 18px 20px;
+    color: #c5cec5;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 사진이 없는 경우에도 카드 높이 유지 */
+.building-result-card img:not([src]),
+.building-result-card img[src=""] {
+    display: none;
+}
+
+/* 건축 페이지 모바일 사진 */
+@media (max-width: 800px) {
+    .building-result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .building-result-card img {
+        height: 180px;
+    }
+}
+
+@media (max-width: 550px) {
+    .building-result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .building-result-card img {
+        height: 210px;
+    }
+}
+
+/* --------------------------------------------------------------------------------- */
+/* 모바일 화면 */
+@media (max-width: 650px) {
+  .sons-nav {
+    gap: 5px;
+    padding: 10px 7px;
+  }
+
+  .sons-nav a {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .sons-content {
+    padding: 0 12px;
+    margin-top: 18px;
+  }
+
+  .sons-hero {
+    min-height: 250px;
+    padding: 30px 18px;
+  }
+
+  .sons-section {
+    padding: 19px;
+  }
+
+  .sons-section h2 {
+    font-size: 19px;
+  }
+
+  .sons-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sons-main-page {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.sons-main-hero {
+  min-height: 330px;
+  padding: 45px 25px;
+  margin-bottom: 30px;
+  border-radius: 16px;
+  background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.55)),
+    url("sons/main.webp") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.sons-main-hero h2 {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.sons-main-hero p {
+  max-width: 700px;
+  line-height: 1.8;
+}
+
+.sons-main-section {
+  margin-bottom: 30px;
+  padding: 25px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.sons-main-section h2 {
+  margin-top: 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e8e8e8;
+}
+
+.sons-main-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.sons-main-card {
+  display: block;
+  padding: 20px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fafafa;
+  color: #222;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.sons-main-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0,0,0,.1);
+  border-color: #899681;
+}
+
+.sons-main-card h3 {
+  margin-top: 0;
+}
+
+.sons-main-card p {
+  line-height: 1.7;
+  color: #555;
+}
+
+.sons-main-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 9px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .sons-main-hero {
+    min-height: 250px;
+    padding: 30px 18px;
+  }
+
+  .sons-main-hero h2 {
+    font-size: 26px;
+  }
+
+  .sons-main-section {
+    padding: 18px;
+  }
+}
+
+
+
+
+.sons-entity-page {
+  width: min(1100px, calc(100% - 32px));
+  margin: 30px auto 60px;
+}
+
+.sons-entity-intro {
+  min-height: 330px;
+  padding: 45px 25px;
+  margin-bottom: 30px;
+  border-radius: 16px;
+  background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.55)),
+    url("sons/character/main.jpg") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.sons-entity-intro h2 {
+  margin: 5px 0 10px;
+  font-size: clamp(25px, 4vw, 34px);
+}
+
+.sons-entity-intro p:last-child {
+  margin: 0;
+  line-height: 1.7;
+  color: rgba(255,255,255,.88);
+}
+
+.sons-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  opacity: .72;
+}
+
+.sons-entity-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 310px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.sons-entity-menu,
+.sons-entity-detail {
+  min-width: 0;
+  padding: 24px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(0,0,0,.06);
+}
+
+.sons-entity-menu h3 {
+  margin: 0 0 18px;
+  font-size: 20px;
+}
+
+.sons-entity-group + .sons-entity-group {
+  margin-top: 12px;
+}
+
+.sons-entity-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 16px 17px;
+  border: 1px solid #d9ded6;
+  border-radius: 10px;
+  background: #f1f3ef;
+  color: #252a24;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background .18s, border-color .18s, transform .18s;
+}
+
+.sons-entity-toggle:hover {
+  background: #e7ebe4;
+  border-color: #aeb8a8;
+}
+
+.sons-toggle-icon {
+  font-size: 21px;
+  line-height: 1;
+  color: #53614c;
+}
+
+.sons-entity-list {
+  display: grid;
+  gap: 7px;
+  padding: 11px 5px 3px;
+}
+
+.sons-entity-list[hidden] {
+  display: none;
+}
+
+.sons-entity-choice {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #e5e8e2;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .18s, border-color .18s, color .18s;
+}
+
+.sons-entity-choice:hover {
+  background: #f3f5f1;
+  border-color: #b8c2b1;
+}
+
+.sons-entity-choice.is-selected {
+  border-color: #66765d;
+  background: #e9eee5;
+  color: #293525;
+  font-weight: 700;
+}
+
+.sons-detail-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.sons-detail-heading h2 {
+  margin: 5px 0 4px;
+  font-size: clamp(25px, 4vw, 32px);
+}
+
+.sons-entity-category {
+  margin: 0;
+  color: #697365;
+  font-size: 14px;
+}
+
+.sons-detail-mark {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #eef1eb;
+  color: #53614c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sons-detail-image-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e9ece7;
+}
+
+.sons-detail-image-wrap img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.sons-detail-image-wrap img[hidden],
+.sons-image-fallback[hidden] {
+  display: none;
+}
+
+.sons-image-fallback {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 25px;
+  color: #788073;
+  text-align: center;
+}
+
+.sons-image-fallback span {
+  font-size: 35px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  opacity: .35;
+}
+
+.sons-image-fallback p {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.sons-detail-content {
+  padding-top: 20px;
+}
+
+.sons-entity-summary {
+  margin: 0 0 20px;
+  padding: 15px 17px;
+  border-left: 4px solid #78866f;
+  border-radius: 0 8px 8px 0;
+  background: #f2f4f0;
+  color: #30372e;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.sons-info-block + .sons-info-block {
+  margin-top: 20px;
+}
+
+.sons-info-block h3 {
+  margin: 0 0 9px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e6e9e3;
+  font-size: 17px;
+}
+
+.sons-info-block p,
+.sons-info-block li {
+  color: #444a42;
+  line-height: 1.85;
+}
+
+.sons-info-block p {
+  margin: 0;
+}
+
+.sons-info-block ul {
+  margin: 0;
+  padding-left: 21px;
+}
+
+@media (max-width: 760px) {
+  .sons-entity-page {
+    width: min(100% - 22px, 600px);
+    margin-top: 18px;
+  }
+
+  .sons-entity-intro {
+    padding: 27px 19px;
+  }
+
+  .sons-entity-layout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .sons-entity-menu,
+  .sons-entity-detail {
+    padding: 18px;
+  }
+
+  .sons-detail-heading {
+    align-items: flex-start;
+  }
+
+  .sons-detail-image-wrap {
+    min-height: 180px;
+  }
+}

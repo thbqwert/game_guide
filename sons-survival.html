@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>생존 가이드 | Sons of the Forest</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sons-style-addition.css">
+</head>
+<body>
+
+<header class="sub-header">
+  <button class="back-button" onclick="location.href='sons.html'">전페이지로</button>
+  <h1>Sons of the Forest - 생존</h1>
+  <button class="home-button" onclick="location.href='index.html'">홈으로</button>
+</header>
+
+<nav class="sons-nav">
+  <a href="sons.html">메인</a>
+  <a href="sons-character.html">캐릭터·적</a>
+  <a href="sons-equipment.html">무기·갑옷·아이템</a>
+  <a href="sons-building.html">건축</a>
+  <a href="sons-system.html">게임 시스템</a>
+  <a href="sons-survival.html" class="active">생존</a>
+  <a href="sons-story.html">스토리</a>
+  <a href="sons-locations.html">동굴·장소</a>
+</nav>
+
+<main class="sons-guide-page">
+
+<section class="sons-guide-hero survival-hero">
+  <div>
+    <span>SURVIVAL FIELD MANUAL</span>
+    <h2>살아남는 것이 첫 번째 목표다</h2>
+    <p>
+      먹고, 마시고, 쉬고, 추위를 견뎌라.
+      준비되지 않은 생존자는 숲에서 오래 버틸 수 없다.
+    </p>
+  </div>
+</section>
+
+<nav class="sons-guide-toc">
+  <a href="#survival-start">초반 생존</a>
+  <a href="#survival-needs">생존 욕구</a>
+  <a href="#survival-water">식수 확보</a>
+  <a href="#survival-food">식량 확보</a>
+  <a href="#survival-hunt">사냥과 채집</a>
+  <a href="#survival-weather">날씨와 계절</a>
+  <a href="#survival-injury">부상과 질병</a>
+  <a href="#survival-base">거점 관리</a>
+  <a href="#survival-defense">적과 방어</a>
+  <a href="#survival-route">초반 생존 순서</a>
+</nav>
+
+<section class="sons-guide-section" id="survival-start">
+  <span class="sons-guide-label">01 / FIRST DAY</span>
+  <h2>추락 직후, 첫날 생존</h2>
+  <p class="sons-guide-intro">
+    섬에 도착한 직후에는 장비와 자원이 부족합니다.
+    무리하게 먼 곳을 탐험하기보다 기본적인 생존 기반을 먼저 마련하세요.
+  </p>
+
+  <div class="sons-guide-step-list">
+    <article><b>STEP 01</b><h3>비상 가방 확인</h3><p>추락 현장에서 비상 가방을 열어 기본 장비와 소지품을 확인합니다.</p></article>
+    <article><b>STEP 02</b><h3>켈빈 구조</h3><p>추락 현장 주변의 켈빈에게 다가가 상호작용해 일으켜 줍니다.</p></article>
+    <article><b>STEP 03</b><h3>주변 자원 수집</h3><p>나뭇가지, 돌, 천, 테이프 등 초반에 필요한 재료를 확보합니다.</p></article>
+    <article><b>STEP 04</b><h3>임시 거처 마련</h3><p>방수포와 나뭇가지 등을 이용해 저장과 수면이 가능한 임시 거처를 준비합니다.</p></article>
+    <article><b>STEP 05</b><h3>식수와 식량 확보</h3><p>마실 물과 먹을 음식을 확보하고 장기간 탐험에 대비합니다.</p></article>
+    <article><b>STEP 06</b><h3>주변 지형 파악</h3><p>GPS로 주변의 강, 호수, 동굴, 주요 시설을 확인합니다.</p></article>
+  </div>
+</section>
+
+<section class="sons-guide-section" id="survival-needs">
+  <span class="sons-guide-label">02 / BASIC NEEDS</span>
+  <h2>기본 생존 욕구</h2>
+  <p class="sons-guide-intro">
+    생존 상태를 방치하면 활동 능력이 떨어지고 체력까지 위험해질 수 있습니다.
+  </p>
+
+  <div class="sons-guide-card-grid">
+    <article class="sons-guide-card">
+      <span>FOOD</span><h3>배고픔</h3>
+      <p>음식을 섭취해 포만감을 유지합니다. 육류, 생선, 열매, 통조림 등 다양한 식량을 확보하세요.</p>
+      <strong>관리 방법: 사냥 · 채집 · 조리 · 식량 저장</strong>
+    </article>
+    <article class="sons-guide-card">
+      <span>WATER</span><h3>갈증</h3>
+      <p>깨끗한 물을 마시거나 수분을 제공하는 음식을 섭취합니다. 오염된 물은 질병 위험이 있습니다.</p>
+      <strong>관리 방법: 강물 정화 · 빗물 수집 · 음료 확보</strong>
+    </article>
+    <article class="sons-guide-card">
+      <span>REST</span><h3>피로</h3>
+      <p>오래 활동하면 에너지가 감소합니다. 적절한 시간에 잠을 자고 안전한 장소에서 휴식하세요.</p>
+      <strong>관리 방법: 수면 · 휴식 · 활동 조절</strong>
+    </article>
+    <article class="sons-guide-card">
+      <span>WARMTH</span><h3>체온</h3>
+      <p>추운 날씨와 젖은 옷은 체온 관리에 불리합니다. 겨울에는 따뜻한 옷과 불을 준비하세요.</p>
+      <strong>관리 방법: 불 · 횃불 · 방한복 · 대피</strong>
+    </article>
+  </div>
+</section>
+
+<section class="sons-guide-section" id="survival-water">
+  <span class="sons-guide-label">03 / WATER</span>
+  <h2>식수 확보와 정수</h2>
+
+  <div class="sons-guide-card-grid">
+    <article class="sons-guide-card">
+      <h3>강과 물줄기</h3>
+      <p>물을 구할 수 있는 주요 장소입니다. 물을 마시기 전 오염 여부와 정수 방법을 확인하세요.</p>
+    </article>
+    <article class="sons-guide-card">
+      <h3>냄비로 물 끓이기</h3>
+      <p>냄비를 이용해 물을 끓여 식수로 준비할 수 있습니다. 탐험 전에 여분의 물을 마련하세요.</p>
+    </article>
+    <article class="sons-guide-card">
+      <h3>빗물 수집기</h3>
+      <p>빗물을 모아 물 공급을 보조하는 시설입니다. 거점에 설치하면 장기 생존에 도움이 됩니다.</p>
+    </article>
+    <article class="sons-guide-card">
+      <h3>물병과 음료</h3>
+      <p>탐험할 때는 물을 담을 수 있는 용기와 비상 음료를 챙겨 두세요.</p>
+    </article>
+  </div>
+
+  <div class="sons-guide-note">
+    <strong>주의</strong>
+    <p>수분 부족은 체력과 활동 능력에 영향을 줍니다. 장거리 동굴 탐험 전에는 식수부터 확인하세요.</p>
+  </div>
+</section>
+
+<section class="sons-guide-section" id="survival-food">
+  <span class="sons-guide-label">04 / FOOD</span>
+  <h2>식량 확보와 보관</h2>
+
+  <div class="sons-guide-card-grid">
+    <article class="sons-guide-card"><h3>육류</h3><p>사슴, 무스 등 동물을 사냥해 고기를 확보할 수 있습니다.</p></article>
+    <article class="sons-guide-card"><h3>생선</h3><p>강이나 물가에서 생선을 얻을 수 있습니다. 켈빈에게 물고기 수집을 명령할 수도 있습니다.</p></article>
+    <article class="sons-guide-card"><h3>열매와 식물</h3><p>섬 곳곳에서 식용 가능한 열매와 식물을 채집합니다. 식물의 종류를 확인하고 섭취하세요.</p></article>
+    <article class="sons-guide-card"><h3>통조림과 즉석식량</h3><p>탐험 장소에서 발견한 식량은 장거리 탐험을 위한 비상식량으로 보관합니다.</p></article>
+    <article class="sons-guide-card"><h3>건조대</h3><p>고기와 생선을 건조해 보관할 수 있습니다. 거점에 설치해 식량을 비축하세요.</p></article>
+    <article class="sons-guide-card"><h3>조리</h3><p>불과 냄비 등을 활용해 음식을 조리합니다. 음식의 상태를 확인하고 안전하게 먹으세요.</p></article>
+  </div>
+</section>
+
+<section class="sons-guide-section" id="survival-hunt">
+  <span class="sons-guide-label">05 / HUNTING & GATHERING</span>
+  <h2>사냥과 채집</h2>
+
+  <div class="sons-guide-feature">
+    <h3>사냥할 때 알아둘 점</h3>
+    <ul>
+      <li>동물의 이동 경로와 출현 지역을 관찰합니다.</li>
+      <li>활이나 창 등 적절한 무기를 준비합니다.</li>
+      <li>소리와 움직임을 줄이면 동물에게 접근하기 쉬워집니다.</li>
+      <li>사냥한 고기는 조리하거나 건조해 보관합니다.</li>
+      <li>겨울이 오기 전에 식량을 충분히 비축합니다.</li>
+    </ul>
+  </div>
+
+  <div class="sons-guide-card-grid">
+    <article class="sons-guide-card"><h3>동물 사냥</h3><p>사슴, 토끼, 물고기 등 동물을 통해 식량과 재료를 얻습니다.</p></article>
+    <article class="sons-guide-card"><h3>식물 채집</h3><p>식용 열매와 약초를 찾아 식량과 회복 재료를 확보합니다.</p></article>
+    <article class="sons-guide-card"><h3>함정 설치</h3><p>작은 동물을 잡기 위한 함정을 설치하고 주기적으로 확인합니다.</p></article>
+  </div>
+</section>
+
+<section class="sons-guide-section" id="survival-weather">
+  <span class="sons-guide-label">06 / WEATHER & SEASONS</span>
+  <h2>날씨와 계절 변화</h2>
+
+  <div class="sons-guide-season-grid">
+    <article class="sons-guide-season">
+      <span>SPRING</span><h3>봄</h3>
+      <p>식물과 동물 자원을 확인하고 새로운 거점과 탐험 경로를 준비합니다.</p>
+    </article>
+    <article class="sons-guide-season">
+      <span>SUMMER</span><h3>여름</h3>
+      <p>초반 자원 확보와 거점 건설을 진행하기 좋은 시기입니다.</p>
+    </article>
+    <article class="sons-guide-season">
+      <span>AUTUMN</span><h3>가을</h3>
+      <p>겨울에 대비해 식량, 방한복, 방어 시설을 준비합니다.</p>
+    </article>
+    <article class="sons-guide-season winter">
+      <span>WINTER</span><h3>겨울</h3>
+      <p>눈과 추위에 대비해야 합니다. 호수가 얼고 일부 자원 확보가 어려워질 수 있습니다.</p>
+    </article>
+  </div>
+
+  <div class="sons-guide-note">
+    <strong>겨울 준비 체크</strong>
+    <ul>
+      <li>건조 식량과 비상식량 비축</li>
+      <li>따뜻한 옷 준비</li>
+      <li>거점의 방어 시설 점검</li>
+      <li>물을 확보할 수 있는 강과 시설 파악</li>
+      <li>동굴 탐험용 장비와 조명 준비</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sons-guide-section" id="survival-injury">
+  <span class="sons-guide-label">07 / INJURY & SICKNESS</span>
+  <h2>부상과 질병 관리</h2>
+
+  <div class="sons-guide-card-grid">
+    <article class="sons-guide-card"><h3>부상</h3><p>적의 공격이나 낙하로 체력이 감소할 수 있습니다. 위험 지역에 들어가기 전에 회복 아이템을 준비하세요.</p></article>
+    <article class="sons-guide-card"><h3>약과 회복 아이템</h3><p>약과 회복 가능한 음식을 확보해 전투 이후 체력을 관리합니다.</p></article>
+    <article class="sons-guide-card"><h3>중독과 질병</h3><p>독성 식물이나 오염된 물, 상한 음식 등은 피하고 이상 상태가 발생하면 적절한 회복 수단을 사용합니다.</p></article>
+    <article class="sons-guide-card"><h3>출혈과 위험 상황</h3><p>적에게 둘러싸이거나 체력이 낮을 때는 싸움을 이어가기보다 안전한 장소로 이동합니다.</p></article>
+  </div>
+</section>
+
+<section class="sons-guide-section" id="survival-base">
+  <span class="sons-guide-label">08 / BASE MANAGEMENT</span>
+  <h2>거점 관리</h2>
+
+  <div class="sons-guide-card-grid">
+    <article class="sons-guide-card"><h3>안전한 위치</h3><p>식수와 자원에 접근하기 쉽고 주변 지형을 파악하기 좋은 장소를 선택합니다.</p></article>
+    <article class="sons-guide-card"><h3>식량 보관</h3><p>건조대와 보관 시설을 이용해 식량을 비축합니다.</p></article>
+    <article class="sons-guide-card"><h3>자원 보관</h3><p>통나무, 돌, 나뭇가지 등 자원을 종류별로 정리합니다.</p></article>
+    <article class="sons-guide-card"><h3>수리와 정비</h3><p>공격으로 손상된 구조물을 점검하고 방어 시설을 보수합니다.</p></article>
+    <article class="sons-guide-card"><h3>작업 공간</h3><p>제작과 건축에 필요한 공간을 확보하고 이동 동선을 정리합니다.</p></article>
+    <article class="sons-guide-card"><h3>동료 활용</h3><p>켈빈에게 자원 수집과 거점 유지 명령을 내려 작업을 분담합니다.</p></article>
+  </div>
+</section>
+
+<section class="sons-guide-section" id="survival-defense">
+  <span class="sons-guide-label">09 / DEFENSE</span>
+  <h2>적과 거점 방어</h2>
+
+  <div class="sons-guide-card-grid">
+    <article class="sons-guide-card"><h3>방어벽</h3><p>거점 외곽을 보호하고 적의 진입 경로를 제한합니다.</p></article>
+    <article class="sons-guide-card"><h3>방어 말뚝</h3><p>방어벽 주변에 설치해 적의 접근을 방해합니다.</p></article>
+    <article class="sons-guide-card"><h3>함정</h3><p>적이 자주 지나가는 길목에 설치해 침입을 막습니다.</p></article>
+    <article class="sons-guide-card"><h3>조명</h3><p>밤에도 주변을 확인할 수 있도록 거점에 조명을 마련합니다.</p></article>
+    <article class="sons-guide-card"><h3>탈출 경로</h3><p>적이 몰려올 경우를 대비해 거점 밖으로 나갈 경로를 확보합니다.</p></article>
+    <article class="sons-guide-card"><h3>전투 준비</h3><p>무기, 탄약, 갑옷, 회복 아이템을 점검하고 싸울 장소를 선택합니다.</p></article>
+  </div>
+</section>
+
+<section class="sons-guide-section" id="survival-route">
+  <span class="sons-guide-label">10 / SURVIVAL ROUTE</span>
+  <h2>초반 생존 추천 순서</h2>
+
+  <div class="sons-guide-step-list">
+    <article><b>DAY 1</b><h3>기본 거처</h3><p>비상 가방을 확인하고 켈빈을 구조한 뒤 임시 거처와 저장 장소를 만듭니다.</p></article>
+    <article><b>DAY 2</b><h3>식량과 물</h3><p>식수와 식량을 확보하고 건조대, 보관 시설 등 생활 기반을 마련합니다.</p></article>
+    <article><b>DAY 3</b><h3>장비 확보</h3><p>주변을 탐험하며 무기와 도구, 제작 재료를 모읍니다.</p></article>
+    <article><b>DAY 4</b><h3>거점 강화</h3><p>방어벽과 함정을 설치하고 자원 저장 공간을 확장합니다.</p></article>
+    <article><b>DAY 5 이후</b><h3>본격적인 탐험</h3><p>동굴과 벙커를 탐험하고 필요한 장비를 확보하며 스토리를 진행합니다.</p></article>
+  </div>
+  <p class="sons-guide-note-text">
+    위 일정은 추천 예시입니다. 게임 난이도와 계절, 탐험 속도에 따라 순서는 달라질 수 있습니다.
+  </p>
+</section>
+
+<footer class="sons-guide-footer">
+  SONS OF THE FOREST · SURVIVAL FIELD MANUAL
+  <p><a href="sons.html">메인 페이지로 돌아가기 ↑</a></p>
+</footer>
+
+</main>
+</body>
+</html>
