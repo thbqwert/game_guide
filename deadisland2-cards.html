@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스킬 카드 도감 - Dead Island 2</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style_deadisland2.css">
+</head>
+
+<body class="di2-page">
+
+<header class="sub-header">
+  <button class="back-button" onclick="location.href='deadisland2.html'">전페이지로</button>
+  <h1>Dead Island 2</h1>
+  <button class="home-button" onclick="location.href='index.html'">홈으로</button>
+</header>
+
+<nav class="di2-nav">
+  <a href="deadisland2.html">메인</a>
+  <a href="deadisland2-story.html">스토리</a>
+  <a href="deadisland2-slayers.html">슬레이어</a>
+  <a href="deadisland2-cards.html">스킬 카드</a>
+  <a href="deadisland2-zombies.html">좀비 도감</a>
+  <a href="deadisland2-weapons.html">무기·개조</a>
+</nav>
+
+<main class="di2-container di2-skills-page">
+
+  <section class="di2-page-heading">
+    <span class="di2-eyebrow">DEAD ISLAND 2 GUIDE</span>
+    <h2>스킬 카드 도감</h2>
+    <p>다섯 가지 카테고리의 스킬 카드와 DLC 카드를 확인할 수 있습니다.</p>
+  </section>
+
+  <div class="di2-skill-tabs">
+    <button class="di2-skill-tab is-active" data-tab="innate">타고난 능력</button>
+    <button class="di2-skill-tab" data-tab="abilities">능력 카드</button>
+    <button class="di2-skill-tab" data-tab="survivor">생존자 카드</button>
+    <button class="di2-skill-tab" data-tab="slayer">학살자 카드</button>
+    <button class="di2-skill-tab" data-tab="numen">누멘 카드</button>
+  </div>
+
+  <section class="di2-skill-list-section">
+    <div class="di2-skill-category-title">
+      <h3 id="categoryTitle">타고난 능력 카드</h3>
+      <p id="categoryDescription">슬레이어마다 고유하게 보유한 능력입니다.</p>
+    </div>
+
+    <div class="di2-skill-grid" id="skillGrid"></div>
+  </section>
+
+  <section class="di2-skill-detail" id="skillDetail" hidden>
+    <button type="button" class="di2-skill-back" id="skillBack">← 카드 목록으로</button>
+
+    <div class="di2-skill-detail-layout">
+      <div class="di2-skill-large-image">
+        <img id="detailImage" src="" alt="">
+      </div>
+
+      <div class="di2-skill-info">
+        <span class="di2-eyebrow">SKILL CARD</span>
+        <h3 id="detailName"></h3>
+        <p class="di2-skill-group" id="detailGroup"></p>
+        <p id="detailDescription"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="di2-footer">
+    Dead Island 2 게임 설명서
+  </footer>
+
+</main>
+
+<script>
+const skillData = {
+
+  innate: {
+    title: "타고난 능력 카드",
+    description: "각 슬레이어가 기본적으로 보유하는 고유 능력입니다.",
+    folder: "innate",
+    cards: [
+      ["Feral", "Jacob", "연속 공격을 적중시키면 중첩되는 피해 증가 효과를 얻습니다."],
+      ["Critical Gains", "Jacob", "스태미나가 낮을 때 치명타를 적중시키면 치명타 피해가 증가하고 스태미나를 회복합니다."],
+      ["Backstab", "Bruno", "좀비의 뒤에서 공격하면 추가 피해를 줍니다."],
+      ["Rapid Reprisal", "Bruno", "방어 또는 회피로 공격을 피하면 민첩성과 강공격 충전 능력이 증가합니다."],
+      ["Mosh Pit", "Carla", "여러 좀비 가까이에서 싸울 때 피해가 증가합니다."],
+      ["Dig Deep", "Carla", "체력이 위험한 수준으로 낮아지면 강인함이 증가합니다."],
+      ["Thunderstruck", "Dani", "강공격이 적중하면 강력한 충격 폭발을 일으킵니다."],
+      ["Bloodlust", "Dani", "짧은 시간 안에 여러 좀비를 처치하면 체력을 회복합니다."],
+      ["Retaliation", "Ryan", "방어 또는 회피로 공격을 피하면 힘이 증가합니다."],
+      ["Seesaw", "Ryan", "좀비를 넘어뜨릴 때마다 체력을 회복합니다."],
+      ["Divide & Conquer", "Amy", "고립된 좀비를 공격하면 피해가 증가합니다."],
+      ["Relief Pitcher", "Amy", "무기 투척으로 좀비를 적중시키면 스태미나를 회복합니다."]
+    ]
+  },
+
+  abilities: {
+    title: "능력 카드",
+    description: "방어, 점프 킥, 특수 공격, 분노 기술을 설정하는 카드입니다.",
+    folder: "abilities",
+    cards: [
+      ["Block", "방어 기술", "공격을 방어합니다. 정확한 타이밍에 막으면 스태미나를 회복하고 좀비를 비틀거리게 만들어 반격 기회를 얻습니다."],
+      ["Dodge", "방어 기술", "방향을 지정해 적의 공격을 회피합니다. 정확한 타이밍에 회피하면 스태미나를 회복하고 반격 기회를 얻습니다."],
+      ["Drop Kick", "점프 킥", "공중에서 강력한 점프 킥을 사용해 일반 좀비를 날려 보냅니다."],
+      ["Flying Kick", "점프 킥", "공중에서 강력한 발차기를 날립니다."],
+      ["War Cry", "특수 공격", "함성을 질러 자신과 주변 아군의 강인함을 높이고 주변 좀비를 약화시킵니다."],
+      ["Ground Pound", "특수 공격", "지면을 강하게 내리쳐 주변 좀비의 안정성을 감소시킵니다."],
+      ["Dash Strike", "특수 공격", "전방으로 돌진하며 좀비를 공격합니다."],
+      ["Street Brawler", "분노 기술", "근접 공격이나 무기 투척으로 분노를 축적합니다. 분노가 가득 차지 않으면 시간이 지나면서 감소합니다."],
+      ["Served Cold", "분노 기술", "좀비의 공격을 방어하거나 피해를 받으면 분노를 축적합니다."],
+      ["Overhead Smash", "분노 특수 공격", "분노 모드에서 강력한 지면 강타 공격을 사용합니다."],
+      ["Scream", "분노 특수 공격", "분노 모드에서 비명을 질러 주변 좀비를 약화시킵니다."],
+      ["Spitting Cobra", "분노 특수 공격", "분노 모드에서 부식성 담즙을 뿜어 좀비를 공격합니다."],
+      ["Scoville Spitter", "분노 특수 공격 · Haus DLC", "분노 모드에서 불타는 담즙을 뿜어 좀비를 공격합니다."],
+      ["Pounce", "분노 특수 공격 · SoLA DLC", "분노 모드에서 앞으로 뛰어들어 강력한 발톱 공격을 가합니다."]
+    ]
+  },
+
+  survivor: {
+    title: "생존자 카드",
+    description: "체력 회복과 방어, 생존 능력을 보조하는 카드입니다.",
+    folder: "survivor",
+    cards: [
+      ["Serial Killer", "Jacob · Dani 전용", "좀비를 처치하면 피해 증가 효과를 얻습니다."],
+      ["Bob and Weave", "Bruno · Amy 전용", "연속으로 회피하면 공격 속도와 민첩성이 증가합니다."],
+      ["Steadfast", "Carla · Ryan 전용", "연속으로 공격을 방어하면 강인함과 힘이 중첩해서 증가합니다."],
+      ["Warhead", "Carla · Ryan 전용", "드롭킥이 폭발을 일으켜 주변 좀비의 스태미나를 감소시킵니다."],
+      ["Personal Space", "Memories of Banoi DLC", "발차기와 점프 킥의 피해와 힘을 증가시킵니다."],
+      ["Pain Threshold", "공통", "방어 또는 회피에 성공하면 피해가 증가합니다."],
+      ["Rallying Cry", "공통", "워 크라이를 사용하면 체력을 회복하고 자신과 주변 아군의 해로운 상태 효과를 제거합니다."],
+      ["Shin Shrapnel", "공통", "슬라이딩 공격의 피해를 크게 높이고 일반 좀비를 날려 보낼 수 있습니다."],
+      ["Blockbuster", "공통", "정확한 타이밍에 공격을 방어하면 폭발을 일으켜 주변 좀비의 안정성을 감소시킵니다."],
+      ["Quake", "공통", "그라운드 파운드의 힘을 크게 높여 일반 좀비를 날려 보낼 수 있습니다."],
+      ["Safe Space", "공통", "구급상자를 사용하면 폭발을 일으켜 주변 좀비의 안정성을 감소시킵니다."],
+      ["Short Fuse", "공통", "분노 게이지가 절반 이상이면 분노 모드를 사용할 수 있습니다."],
+      ["Pain Magazine", "공통", "정확한 방어 또는 회피에 성공하면 사용 중인 커브볼 아이템의 재충전 시간이 감소합니다."],
+      ["Ravenous", "공통", "분노 모드에서 좀비를 처치하면 분노를 회복합니다."],
+      ["Invigorating", "공통", "반격에 성공하면 추가 체력을 회복합니다."],
+      ["Safety First", "공통", "정확한 방어 또는 회피에 성공하면 체력을 회복합니다."],
+      ["Vivisuction", "공통", "대시 스트라이크로 좀비를 공격하면 체력을 회복합니다."],
+      ["Greased Pig", "공통", "좀비에게 붙잡히면 자동으로 빠져나옵니다."],
+      ["Wrecking Ball", "공통", "플라잉 킥 공격이 좀비를 약화시킵니다."],
+      ["Flow State", "Haus DLC", "원거리 무기로 치명타를 적중시키면 재장전 속도와 정확도가 증가합니다."],
+      ["Masochist", "SoLA DLC", "게임의 생존 난이도를 높이는 특수 카드입니다."],
+      ["Battering Ram", "SoLA DLC", "램 공격의 피해와 힘을 높이는 대신 이동 거리가 짧아집니다. 좀비와 충돌하면 폭발을 일으킵니다."],
+      ["Rabbit Punch", "SoLA DLC", "둔기 근접 무기로 좀비의 뒤에서 공격하면 힘이 크게 증가합니다."],
+      ["Return To Sender", "SoLA DLC", "연속 공격을 방어한 뒤 방어를 해제하면 전방으로 강력한 폭발을 일으킵니다."],
+      ["Hot-Footed", "공통 · 오토파지", "드롭킥 공격이 좀비에게 화염을 일으키지만 자신의 체력도 소모합니다."],
+      ["Lightning Strike", "공통 · 오토파지", "대시 스트라이크가 좀비를 감전시키지만 자신의 체력도 소모합니다."],
+      ["Thick-Skinned", "공통 · 오토파지", "물리 공격에 대한 강인함이 증가하지만 화염, 전기, 부식 피해에 대한 저항이 감소합니다."],
+      ["Flare-Up", "공통 · 오토파지", "그라운드 파운드 공격이 좀비를 불태우지만 자신의 체력도 소모합니다."]
+    ]
+  },
+
+  slayer: {
+    title: "학살자 카드",
+    description: "공격력과 전투 효율, 좀비 처치 능력을 강화하는 카드입니다.",
+    folder: "slayer",
+    cards: [
+      ["Hack and Dash", "Jacob · Dani 전용", "좀비의 사지를 절단하면 공격 속도가 증가합니다."],
+      ["Far From Done", "Carla · Ryan 전용", "공격을 방어하거나 피해를 받으면 피해 증가 효과가 중첩됩니다."],
+      ["Group Therapy", "Jacob · Dani 전용", "짧은 시간 안에 여러 좀비를 처치하면 스태미나를 회복합니다."],
+      ["Second Wind", "Bruno · Amy 전용", "달리면서 좀비를 공격하면 피해가 증가합니다."],
+      ["Air Assault", "Bruno · Amy 전용", "플라잉 킥으로 좀비를 공격하면 치명타 피해가 크게 증가합니다."],
+      ["Skull Skewer", "공통", "무기 투척으로 좀비의 머리를 맞히면 강력한 폭발이 발생합니다."],
+      ["Unrelenting", "공통", "넘어진 좀비를 공격할 때 피해가 증가합니다."],
+      ["Tools Of The Trade", "공통", "근접 무기로 처치하면 원거리 무기 피해가 증가하고, 원거리 무기로 처치하면 근접 무기 피해가 증가합니다."],
+      ["Surgeon", "공통", "좀비의 사지를 절단하면 피해가 증가합니다."],
+      ["The Limb Reaper", "공통", "좀비의 사지를 절단하면 체력을 회복합니다."],
+      ["Janus Rage", "공통", "분노 게이지가 가득 차면 강인함이 증가하고, 가득 차지 않았을 때는 피해가 증가합니다."],
+      ["No Mercy", "공통", "해로운 상태 효과에 걸린 좀비를 공격하면 피해가 증가합니다."],
+      ["Hammer Fist", "공통", "대시 스트라이크의 힘을 크게 높여 일반 좀비를 날려 보낼 수 있습니다."],
+      ["Clear Sightlines", "공통", "좀비를 넘어뜨리면 원거리 무기, 무기 투척, 커브볼 피해가 증가합니다."],
+      ["Breakdancer", "공통", "슬라이딩 공격에 성공하면 민첩성과 공격 속도가 증가합니다."],
+      ["Juggernaut", "공통", "오버헤드 스매시의 피해와 힘이 증가하고 분노를 축적합니다."],
+      ["Voltaic Scream", "공통", "비명 공격이 주변 좀비를 감전시킵니다."],
+      ["Corpse Bomb", "공통", "분노 모드에서 처치한 좀비가 강력한 폭발을 일으킵니다."],
+      ["Hunting Season", "공통", "원거리 무기나 무기 투척으로 적중시키면 근접 무기 피해가 증가합니다."],
+      ["Cull The Weak", "공통", "체력이 낮은 좀비를 공격하면 피해가 증가합니다."],
+      ["Deadeye", "공통", "커브볼 아이템으로 좀비를 적중시키면 재충전 시간이 감소합니다."],
+      ["Da Bomb", "Haus DLC", "반격으로 좀비를 처치하면 근접 공격과 무기 투척에 폭발 피해가 추가됩니다."],
+      ["Kill-O-Watt Kick", "Haus DLC", "달리면서 플라잉 킥을 사용하면 충격 폭발을 일으킵니다."],
+      ["Fossil Fueled", "Haus DLC", "정확한 방어와 회피를 통해 주변 좀비에게 연료를 묻힙니다."],
+      ["Explosive Outburst", "SoLA DLC", "분노 모드를 시작할 때 강력한 폭발을 일으켜 주변 좀비를 날려 보냅니다."],
+      ["Gnawing Hunger", "SoLA DLC", "무기 투척으로 좀비를 관통하면 추가 지속 피해를 줍니다."],
+      ["Haymaker", "SoLA DLC", "강공격이 강력한 폭발을 일으키고 스태미나를 회복하지만 분노를 소모합니다."],
+      ["Vicious Pounce", "SoLA DLC", "파운스 공격이 좀비에게 출혈을 일으키며 처치하면 체력을 회복합니다."],
+      ["Heavy Hitter", "공통 · 오토파지", "강공격 피해가 증가하지만 체력을 소모합니다."],
+      ["Pummel", "공통 · 오토파지", "근접 공격을 빠르게 연속으로 적중시키면 힘이 중첩해서 증가합니다."],
+      ["Pyro", "공통 · 오토파지", "분노 모드에서 근접 공격과 오버헤드 스매시가 좀비를 불태우지만 분노 소모량이 증가합니다."],
+      ["Volatile", "공통 · 오토파지", "분노 모드에서 근접 공격이 폭발을 일으키지만 분노 소모량이 증가합니다."],
+      ["Carnage", "공통 · 오토파지", "분노 모드에서 공격 피해와 힘을 크게 증가시킵니다."]
+    ]
+  },
+
+  numen: {
+    title: "누멘 카드",
+    description: "강력한 효과와 함께 오토파지 특성을 지닌 특별한 카드입니다.",
+    folder: "numen",
+    cards: [
+      ["Born Survivor", "누멘 · 오토파지", "죽음에 이를 정도의 피해를 받으면 강력한 폭발이 발생하고 분노를 소모합니다. 이후 좀비를 공격해 체력을 회복할 수 있습니다."],
+      ["Glass Cannon", "누멘 · 오토파지", "치명타 피해가 크게 증가하지만 강인함이 감소합니다. 체력이 낮을 때 치명타 피해가 더욱 증가합니다."],
+      ["Anger Mismanagement", "누멘 · 오토파지", "분노가 소진되어도 체력을 소모하면서 분노 모드를 유지할 수 있습니다."],
+      ["Corpse Blossom", "누멘", "화염, 전기, 부식 피해로 처치한 좀비가 해당 속성의 강력한 폭발을 일으킵니다."],
+      ["Seismic Stomp", "누멘", "스컬 스톰프가 강력한 폭발을 일으켜 주변 좀비의 안정성을 감소시키고 출혈을 일으킵니다."]
+    ]
+  }
+};
+
+const tabButtons = document.querySelectorAll("[data-tab]");
+const grid = document.getElementById("skillGrid");
+const categoryTitle = document.getElementById("categoryTitle");
+const categoryDescription = document.getElementById("categoryDescription");
+const listSection = document.querySelector(".di2-skill-list-section");
+const detailSection = document.getElementById("skillDetail");
+
+let currentCategory = "innate";
+
+function renderCategory(category) {
+  currentCategory = category;
+
+  const data = skillData[category];
+
+  categoryTitle.textContent = data.title;
+  categoryDescription.textContent = data.description;
+  grid.innerHTML = "";
+
+  data.cards.forEach((card, index) => {
+    const imagePath = `deadisland2/cards/${data.folder}/${index + 1}.jpg`;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "di2-skill-card";
+
+    const image = document.createElement("img");
+    image.src = imagePath;
+    image.alt = card[0];
+    image.onerror = function () {
+      this.style.display = "none";
+      const fallback = document.createElement("div");
+      fallback.className = "di2-image-fallback";
+      fallback.textContent = "이미지 준비 중";
+      this.parentElement.prepend(fallback);
+    };
+
+    const name = document.createElement("span");
+    name.textContent = card[0];
+
+    const group = document.createElement("small");
+    group.textContent = card[1];
+
+    button.append(image, name, group);
+
+    button.addEventListener("click", () => {
+      showDetail(card, imagePath);
+    });
+
+    grid.appendChild(button);
+  });
+
+  listSection.hidden = false;
+  detailSection.hidden = true;
+
+  tabButtons.forEach(button => {
+    button.classList.toggle("is-active", button.dataset.tab === category);
+  });
+}
+
+function showDetail(card, imagePath) {
+  document.getElementById("detailName").textContent = card[0];
+  document.getElementById("detailGroup").textContent = card[1];
+  document.getElementById("detailDescription").textContent = card[2];
+
+  const detailImage = document.getElementById("detailImage");
+  detailImage.src = imagePath;
+  detailImage.alt = card[0];
+  detailImage.style.display = "block";
+
+  detailImage.onerror = function () {
+    this.style.display = "none";
+  };
+
+  listSection.hidden = true;
+  detailSection.hidden = false;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+tabButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    renderCategory(button.dataset.tab);
+  });
+});
+
+document.getElementById("skillBack").addEventListener("click", () => {
+  listSection.hidden = false;
+  detailSection.hidden = true;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderCategory("innate");
+</script>
+
+</body>
+</html>

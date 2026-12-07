@@ -3,23 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>마인크래프트 설명서</title>
+  <title>Dead Island 2 - 게임 설명서</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style_deadisland2.css">
 </head>
-<body>
-<header class="sub-header">
-  
-    <h1>마인크래프트</h1>
+<body class="di2-page">
+  <header class="sub-header">
+    <button class="back-button" onclick="location.href='index.html'">전페이지로</button>
+    <h1>Dead Island 2</h1>
+    <button class="home-button" onclick="location.href='index.html'">홈으로</button>
+  </header>
+  <nav class="di2-nav">
+    <a class="active" href="deadisland2.html">메인</a>
+    <a href="deadisland2-story.html">스토리</a>
+    <a href="deadisland2-slayers.html">슬레이어</a>
+    <a href="deadisland2-cards.html">스킬 카드</a>
+    <a href="deadisland2-zombies.html">좀비 도감</a>
+    <a href="deadisland2-weapons.html">무기·개조</a>
+  </nav>
 
-    <button class="home-button" onclick="location.href='index.html'">
-        홈으로
-    </button>
-</header>
+  <section class="di2-hero">
+    <div class="di2-hero-content">
+      <span class="di2-eyebrow">LOS ANGELES · HELL-A</span>
+      <h2>살아남아라. 그리고 맞서 싸워라.</h2>
+      <p>좀비로 뒤덮인 로스앤젤레스에서 생존하고, 자신만의 전투 방식을 만들어 보세요.</p>
+    </div>
+  </section>
 
-<main class="container">
-  <a href="overview.html" class="card"><img src="./images/background/overview.jpeg" alt="개요"><h3>개요</h3></a>
-  <a href="tutorial.html" class="card"><img src="./images/background/tutorial.jpeg" alt="초보자 튜토리얼"><h3>초보자 튜토리얼</h3></a>
-  <a href="world.html" class="card"><img src="./images/background/world.jpg" alt="초보자 튜토리얼"><h3>지형 및 건축물 </h3></a>
-</main>
+  <main class="di2-container">
+    <section class="di2-intro">
+      <h2>Dead Island 2 안내서</h2>
+      <p>이 안내서는 게임의 기본 흐름과 시스템을 이해하기 위한 비공식 가이드입니다. 스토리 페이지는 초반 설정과 기본 개념만 다루며, 결말과 주요 반전은 공개하지 않습니다.</p>
+    </section>
+
+    <section class="di2-section">
+      <h2>게임 핵심 요소</h2>
+      <div class="di2-card-grid">
+        <a class="di2-feature-card" href="deadisland2-story.html">
+          <img src="deadisland2/story/story-main.jpg" alt="스토리 대표 이미지" onerror="di2ImageFallback(this)">
+          <span class="di2-card-placeholder">스토리 이미지</span>
+          <h3>스토리와 세계관</h3><p>감염 사태가 벌어진 로스앤젤레스와 생존자들의 여정을 살펴봅니다.</p>
+        </a>
+        <a class="di2-feature-card" href="deadisland2-slayers.html">
+          <img src="deadisland2/slayers/slayers-main.jpg" alt="슬레이어 대표 이미지" onerror="di2ImageFallback(this)">
+          <span class="di2-card-placeholder">슬레이어 이미지</span>
+          <h3>플레이어 캐릭터</h3><p>서로 다른 특성과 전투 스타일을 가진 여섯 명의 슬레이어를 확인합니다.</p>
+        </a>
+        <a class="di2-feature-card" href="deadisland2-cards.html">
+          <img src="deadisland2/cards/cards-main.jpg" alt="스킬 카드 대표 이미지" onerror="di2ImageFallback(this)">
+          <span class="di2-card-placeholder">스킬 카드 이미지</span>
+          <h3>스킬 카드</h3><p>능력과 플레이 스타일을 바꾸는 카드 시스템을 알아봅니다.</p>
+        </a>
+        <a class="di2-feature-card" href="deadisland2-zombies.html">
+          <img src="deadisland2/zombies/zombies-main.jpg" alt="좀비 대표 이미지" onerror="di2ImageFallback(this)">
+          <span class="di2-card-placeholder">좀비 이미지</span>
+          <h3>좀비 도감</h3><p>일반 감염자와 특수 감염자의 특징 및 대응법을 정리합니다.</p>
+        </a>
+        <a class="di2-feature-card" href="deadisland2-weapons.html">
+          <img src="deadisland2/weapons/weapons-main.jpg" alt="무기 대표 이미지" onerror="di2ImageFallback(this)">
+          <span class="di2-card-placeholder">무기 이미지</span>
+          <h3>무기와 개조</h3><p>근접·원거리 무기, 속성 개조와 무기 특전을 확인합니다.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="di2-section">
+      <h2>기본 플레이 흐름</h2>
+      <ol class="di2-steps">
+        <li><strong>탐색</strong><span>주변을 살피고 자원, 무기, 회복 아이템을 확보합니다.</span></li>
+        <li><strong>전투</strong><span>좀비의 유형과 약점을 파악해 적절한 무기와 능력을 사용합니다.</span></li>
+        <li><strong>성장</strong><span>레벨과 스킬 카드를 통해 캐릭터의 전투 방식을 조정합니다.</span></li>
+        <li><strong>정비</strong><span>작업대에서 무기를 수리·개조하고 다음 탐험을 준비합니다.</span></li>
+      </ol>
+    </section>
+    <footer class="di2-footer">Dead Island 2 게임 설명서 · 팬 제작 가이드</footer>
+  </main>
+  <script src="deadisland2.js"></script>
 </body>
 </html>
